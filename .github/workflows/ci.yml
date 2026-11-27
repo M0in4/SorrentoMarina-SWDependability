@@ -1,0 +1,56 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+  pages: write
+  id-token: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: Build and Test with Java 21
+
+    env:
+      DB_TYPE: sqlite
+      SQLITE_DB_PATH: /tmp/sorrentodb.sqlite
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+
+      - name: Setup SQLite database
+        run: |
+          echo "Setting up SQLite database..."
+          sudo apt-get update
+          sudo apt-get install -y sqlite3
+
+          echo "Creating SQLite database with schema..."
+          sqlite3 ${{ env.SQLITE_DB_PATH }} < schema.sql
+
+          echo "Verifying database setup..."
+          sqlite3 ${{ env.SQLITE_DB_PATH }} "SELECT COUNT(*) FROM LIDO;"
+          echo "SQLite database initialized successfully"
+
+      - name: Run tests
+        run: mvn clean test
