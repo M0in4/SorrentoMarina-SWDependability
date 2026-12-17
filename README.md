@@ -11,6 +11,16 @@ Piattaforma web per la gestione e prenotazione dei lidi balneari presenti all'in
 
 [Documentazione Docker](Docker.md)
 
+[Documentazione dei test](testing.md)
+
+# Test
+
+I test di unità usano JUnit 6 e Mockito 5. Per eseguirli con il report di copertura JaCoCo:
+
+```bash
+mvn clean test
+```
+
 # Contributors
 
 <a href="https://github.com/GPS-IS-The-Boys/SorrentoMarina/graphs/contributors">
