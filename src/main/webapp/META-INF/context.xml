@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path="/">
-    <!-- SQLite Configuration for lightweight deployment -->
-    <Environment name="DB_TYPE" value="${DB_TYPE:-mysql}" type="java.lang.String" />
-    <Environment name="SQLITE_DB_PATH" value="${SQLITE_DB_PATH:-/tmp/sorrentodb.sqlite}" type="java.lang.String" />
-    
-    <!-- SQLite Resource -->
+<!-- Settings from environment variables (see docker/setenv.sh) -->
+<Context>
     <Resource name="jdbc/SorrentoDB"
               type="javax.sql.DataSource"
-              driverClassName="org.sqlite.JDBC"
-              url="jdbc:sqlite:/tmp/sorrentodb.sqlite"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://${DB_HOST:-db}:${DB_PORT:-3306}/${DB_NAME:-sorrentoDb}"
+              username="${DB_USER:-sorrento}"
+              password="${DB_PASSWORD}"
               maxTotal="20"
               maxIdle="10"
-              maxWaitMillis="10000" />
+              maxWaitMillis="10000"
+              validationQuery="SELECT 1"
+              validationQueryTimeout="5"
+              testOnBorrow="true" />
 </Context>
