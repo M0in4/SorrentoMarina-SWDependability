@@ -1,0 +1,11 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99,9%)","Unit","Param: password"
+"theboys.sorrentomarina.benchmarks.DatabaseQueryBenchmark.getAffluenza","avgt",1,10,"3,900574","0,668299","us/op",
+"theboys.sorrentomarina.benchmarks.DatabaseQueryBenchmark.retriveAll","avgt",1,10,"4,567566","0,217089","us/op",
+"theboys.sorrentomarina.benchmarks.DatabaseQueryBenchmark.retriveByServiziAll","avgt",1,10,"2,090547","0,118970","us/op",
+"theboys.sorrentomarina.benchmarks.DatabaseQueryBenchmark.retriveByServiziNone","avgt",1,10,"4,974461","0,455889","us/op",
+"theboys.sorrentomarina.benchmarks.PasswordHashBenchmark.sha1","avgt",1,10,"135,834947","0,737306","ns/op",password1
+"theboys.sorrentomarina.benchmarks.PasswordHashBenchmark.sha1","avgt",1,10,"76,923322","0,940190","ns/op",una-password-molto-piu-lunga-di-quaranta-caratteri
+"theboys.sorrentomarina.benchmarks.PasswordHashBenchmark.sha256","avgt",1,10,"80,866188","0,283225","ns/op",password1
+"theboys.sorrentomarina.benchmarks.PasswordHashBenchmark.sha256","avgt",1,10,"78,127998","0,842576","ns/op",una-password-molto-piu-lunga-di-quaranta-caratteri
+"theboys.sorrentomarina.router.RouterBenchmark.registeredRoute","avgt",1,10,"2,914211","0,020371","ns/op",
+"theboys.sorrentomarina.router.RouterBenchmark.unknownRoute","avgt",1,10,"3,487298","0,029154","ns/op",
