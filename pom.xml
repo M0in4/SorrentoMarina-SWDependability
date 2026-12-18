@@ -270,12 +270,12 @@
       <plugin>
         <groupId>org.pitest</groupId>
         <artifactId>pitest-maven</artifactId>
-        <version>1.15.0</version>
+        <version>1.31.0</version>
         <dependencies>
           <dependency>
             <groupId>org.pitest</groupId>
             <artifactId>pitest-junit5-plugin</artifactId>
-            <version>1.2.1</version>
+            <version>1.2.3</version>
           </dependency>
         </dependencies>
         <configuration>
@@ -292,8 +292,10 @@
             <outputFormat>XML</outputFormat>
             <outputFormat>HTML</outputFormat>
           </outputFormats>
-          <mutationThreshold>50</mutationThreshold>
+          <mutationThreshold>80</mutationThreshold>
           <coverageThreshold>80</coverageThreshold>
+          <timeoutConstant>5000</timeoutConstant>
+          <timeoutFactor>1.5</timeoutFactor>
           <timestampedReports>false</timestampedReports>
         </configuration>
       </plugin>
