@@ -215,7 +215,7 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.11</version>
+        <version>0.8.16</version>
         <executions>
           <!-- Prepare agent for test execution -->
           <execution>
@@ -232,16 +232,17 @@
               <goal>report</goal>
             </goals>
           </execution>
-          <!-- Check coverage thresholds -->
+          <!-- Quality gate: every package must meet the thresholds (mvn verify) -->
           <execution>
             <id>check</id>
             <goals>
               <goal>check</goal>
             </goals>
+            <phase>verify</phase>
             <configuration>
               <rules>
                 <rule>
-                  <element>BUNDLE</element>
+                  <element>PACKAGE</element>
                   <limits>
                     <limit>
                       <counter>LINE</counter>
@@ -251,7 +252,12 @@
                     <limit>
                       <counter>BRANCH</counter>
                       <value>COVEREDRATIO</value>
-                      <minimum>0.80</minimum>
+                      <minimum>0.75</minimum>
+                    </limit>
+                    <limit>
+                      <counter>CLASS</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>1.0</minimum>
                     </limit>
                   </limits>
                 </rule>
