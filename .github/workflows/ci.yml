@@ -55,6 +55,13 @@ jobs:
       - name: Run tests
         run: mvn clean test
 
+      - name: Generate JaCoCo report
+        run: mvn jacoco:report
+
+      - name: Run JaCoCo quality gates
+        # Reuses target/jacoco.exec from the test step; fails below the thresholds in pom.xml
+        run: mvn verify -DskipTests
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -62,3 +69,31 @@ jobs:
           name: surefire-reports
           path: target/surefire-reports/
           retention-days: 14
+
+      - name: Generate test report
+        uses: dorny/test-reporter@v3
+        if: success() || failure()
+        with:
+          name: Maven Test Results
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+          fail-on-error: false
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        if: success() || failure()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./target/site/jacoco/jacoco.xml
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+      - name: Upload test results to Codecov
+        uses: codecov/codecov-action@v7
+        if: ${{ !cancelled() }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+          files: ./target/surefire-reports/TEST-*.xml
+          fail_ci_if_error: false

@@ -1,0 +1,47 @@
+name: Mutation Testing
+
+# Mutation testing runs the suite hundreds of times, so it has its own workflow:
+# it runs on pushes to main and on demand, not on every pull request.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pitest:
+    runs-on: ubuntu-latest
+    name: PITest with Java 21
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+
+      - name: Run PITest mutation testing with quality gates
+        # test-compile first: it sets the argLine that PIT passes to the tests.
+        # The build fails if the mutation score is below the threshold in pom.xml.
+        run: mvn test-compile org.pitest:pitest-maven:mutationCoverage
+
+      - name: Upload PIT report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pit-reports
+          path: target/pit-reports/
+          retention-days: 14
