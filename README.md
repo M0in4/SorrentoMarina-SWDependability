@@ -1,9 +1,11 @@
 <div align="center">
 <img src="src/main/webapp/images/sorrentoMarina.png" width="200" height="200" alt="Logo">
 
-[![CI/CD Pipeline](https://github.com/dardin88/SorrentoMarina/actions/workflows/build-test.yml/badge.svg)](https://github.com/dardin88/SorrentoMarina/actions/workflows/build-test.yml)
-[![Docker Build](https://github.com/dardin88/SorrentoMarina/actions/workflows/docker-build.yml/badge.svg)](https://github.com/dardin88/SorrentoMarina/actions/workflows/docker-build.yml)
-[![codecov](https://codecov.io/gh/dardin88/SorrentoMarina/graph/bundle/badge.svg)](https://codecov.io/gh/dardin88/SorrentoMarina/graph/bundle/badge.svg)
+[![CI/CD Pipeline](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/ci.yml/badge.svg)](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/ci.yml)
+[![Docker Build](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/docker-build.yml/badge.svg)](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/docker-build.yml)
+[![Code Coverage](https://codecov.io/gh/M0in4/SorrentoMarina-SWDependability/branch/main/graph/badge.svg)](https://codecov.io/gh/M0in4/SorrentoMarina-SWDependability)
+[![Mutation Testing](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/mutation.yml/badge.svg)](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/mutation.yml)
+[![Mutation Score](https://img.shields.io/badge/mutation%20score-82%25-brightgreen)](mutation.md)
 
 Piattaforma web per la gestione e prenotazione dei lidi balneari presenti all'interno del consorzio SorrentoMarina.
 
@@ -13,6 +15,10 @@ Piattaforma web per la gestione e prenotazione dei lidi balneari presenti all'in
 
 [Documentazione dei test](testing.md)
 
+[Copertura del codice](coverage.md)
+
+[Mutation testing](mutation.md)
+
 # Test
 
 I test di unità usano JUnit 6 e Mockito 5. Per eseguirli con il report di copertura JaCoCo:
@@ -20,6 +26,8 @@ I test di unità usano JUnit 6 e Mockito 5. Per eseguirli con il report di coper
 ```bash
 mvn clean test
 ```
+
+Il quality gate di copertura si esegue con `mvn clean verify`, il mutation testing con `mvn test-compile org.pitest:pitest-maven:mutationCoverage`.
 
 # Contributors
 
