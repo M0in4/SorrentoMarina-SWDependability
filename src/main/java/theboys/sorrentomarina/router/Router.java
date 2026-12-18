@@ -11,13 +11,19 @@ import java.util.Map;
  */
 class Router {
 
-  private final Map<HttpMethod, Map<String, Action>> actionMap;
+  private final /*@ spec_public @*/ Map<HttpMethod, Map<String, Action>> actionMap;
+
+  //@ public invariant actionMap != null;
 
   /**
    * Costruttore
    *
    * @param actionMap
    */
+  /*@ public normal_behavior
+    @   requires actionMap != null;
+    @   ensures this.actionMap == actionMap;
+    @*/
   public Router(Map<HttpMethod, Map<String, Action>> actionMap) {
     this.actionMap = actionMap;
   }
@@ -30,11 +36,18 @@ class Router {
    * @param action
    * @return
    */
+  /*@ public normal_behavior
+    @   requires method != null && url != null && action != null;
+    @   ensures \result == this;
+    @   ensures actionMap.get(method) != null;
+    @*/
   public Router addRoute(HttpMethod method, String url, Action action) {
-    if (!actionMap.containsKey(method)) {
-      actionMap.put(method, new HashMap<>());
+    /*@ nullable @*/ Map<String, Action> routes = actionMap.get(method);
+    if (routes == null) {
+      routes = new HashMap<>();
+      actionMap.put(method, routes);
     }
-    actionMap.get(method).put(url, action);
+    routes.put(url, action);
     return this;
   }
 
@@ -45,6 +58,11 @@ class Router {
    * @param action
    * @return
    */
+  /*@ public normal_behavior
+    @   requires url != null && action != null;
+    @   ensures \result == this;
+    @   ensures actionMap.containsKey(HttpMethod.GET);
+    @*/
   public Router get(String url, Action action) {
     return addRoute(HttpMethod.GET, url, action);
   }
@@ -56,6 +74,11 @@ class Router {
    * @param action
    * @return
    */
+  /*@ public normal_behavior
+    @   requires url != null && action != null;
+    @   ensures \result == this;
+    @   ensures actionMap.containsKey(HttpMethod.POST);
+    @*/
   public Router post(String url, Action action) {
     return addRoute(HttpMethod.POST, url, action);
   }
@@ -67,21 +90,29 @@ class Router {
    * @param route
    * @return Action
    */
+  /*@ public normal_behavior
+    @   requires method != null && route != null;
+    @   ensures \result != null;
+    @   ensures actionMap.get(method) == null ==> \result instanceof NotFoundAction;
+    @*/
   public Action handleRoute(HttpMethod method, String route) {
-    if (!actionMap.containsKey(method)) {
+    /*@ nullable @*/ Map<String, Action> routes = actionMap.get(method);
+    if (routes == null) {
       return new NotFoundAction();
-    } else if (!actionMap.get(method).containsKey(route)) {
-      return new NotFoundAction();
-    } else {
-      return actionMap.get(method).get(route);
     }
+    /*@ nullable @*/ Action action = routes.get(route);
+    if (action == null) {
+      return new NotFoundAction();
+    }
+    return action;
   }
 
   /**
    *
    * @return una map
    */
-  public Map<HttpMethod, Map<String, Action>> getActionMap() {
+  //@ ensures \result == actionMap;
+  public /*@ pure @*/ Map<HttpMethod, Map<String, Action>> getActionMap() {
     return actionMap;
   }
 }
