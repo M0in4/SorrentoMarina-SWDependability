@@ -12,11 +12,16 @@ import theboys.sorrentomarina.models.modelsUtente.Turista;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Random;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.mail.EmailException;
 
 /**
  * @author theboys
  */
 public class EseguiPrenotazioneAction implements Action {
+
+  private static final Logger LOGGER = Logger.getLogger(EseguiPrenotazioneAction.class.getName());
 
   /**
    * Acquisisce tutte le informazioni per una determinata prenotazione che verrà effettuata
@@ -105,7 +110,12 @@ public class EseguiPrenotazioneAction implements Action {
                                                                         "\nTotale soggiorno: €"+costo+
                                                                         "\nGrazie.",
           turista.getEmail());
-      sender.send();
+      try {
+        sender.send();
+      } catch (EmailException e) {
+        // The booking is already saved: a missing or failed e-mail must not turn it into an error page
+        LOGGER.log(Level.WARNING, "Booking e-mail not sent", e);
+      }
 
       return view("prenotazioneConfermata");
     } catch (Exception e) {

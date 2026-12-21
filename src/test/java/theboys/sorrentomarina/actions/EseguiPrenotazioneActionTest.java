@@ -43,7 +43,8 @@ public class EseguiPrenotazioneActionTest extends ActionSetupDB {
 
     action = new EseguiPrenotazioneAction();
     String result = action.execute(mockReq, mockRes);
-    assertEquals("/WEB-INF/views/500.jsp", result);
+    // No SMTP credentials in the test environment: the e-mail fails but the booking is confirmed
+    assertEquals("/WEB-INF/views/prenotazioneConfermata.jsp", result);
   }
 
   /**
@@ -73,6 +74,7 @@ public class EseguiPrenotazioneActionTest extends ActionSetupDB {
 
     action = new EseguiPrenotazioneAction();
     String result = action.execute(mockReq, mockRes);
-    assertEquals("/WEB-INF/views/500.jsp", result);
+    // No SMTP credentials in the test environment: the e-mail fails but the booking is confirmed
+    assertEquals("/WEB-INF/views/prenotazioneConfermata.jsp", result);
   }
 }
