@@ -14,12 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: read
 
     steps:
-      # Counts only open alerts (dismissed and fixed ones are ignored) on every page
+      # Counts only open alerts (dismissed and fixed ones are ignored) on every page.
+      # GITHUB_TOKEN cannot read Dependabot alerts (HTTP 403), so the workflow uses a
+      # fine-grained personal access token with the "Dependabot alerts: read" permission.
       - name: Check for open Dependabot alerts
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Secret DEPENDABOT_ALERTS_TOKEN is not set"
+            exit 1
+          fi
           ALERTS=$(gh api --paginate "repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100" \
             --jq '.[] | "\(.security_advisory.severity) \(.dependency.package.name) \(.dependency.manifest_path) \(.security_advisory.ghsa_id)"')
           if [ -n "$ALERTS" ]; then
@@ -29,4 +34,4 @@ jobs:
           fi
           echo "No open Dependabot alerts."
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEPENDABOT_ALERTS_TOKEN }}
