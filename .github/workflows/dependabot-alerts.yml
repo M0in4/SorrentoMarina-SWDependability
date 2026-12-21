@@ -1,0 +1,32 @@
+name: Dependabot Alert Check
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    # Daily, because new advisories appear without any change to the repository
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+jobs:
+  dependabot-alerts:
+    name: Check Dependabot Alerts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: read
+
+    steps:
+      # Counts only open alerts (dismissed and fixed ones are ignored) on every page
+      - name: Check for open Dependabot alerts
+        run: |
+          ALERTS=$(gh api --paginate "repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100" \
+            --jq '.[] | "\(.security_advisory.severity) \(.dependency.package.name) \(.dependency.manifest_path) \(.security_advisory.ghsa_id)"')
+          if [ -n "$ALERTS" ]; then
+            echo "Open Dependabot alerts found:"
+            echo "$ALERTS"
+            exit 1
+          fi
+          echo "No open Dependabot alerts."
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
