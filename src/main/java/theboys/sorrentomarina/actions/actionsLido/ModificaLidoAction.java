@@ -1,5 +1,6 @@
 package theboys.sorrentomarina.actions.actionsLido;
 
+import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
 import theboys.sorrentomarina.actions.actionsUtils.Action;
 import theboys.sorrentomarina.managers.managersLido.LidoManager;
 import theboys.sorrentomarina.managers.managersLido.ServizioManager;
@@ -45,7 +46,7 @@ public class ModificaLidoAction implements Action {
       }
 
       String emailLido = request.getParameter("emailLido");
-      if (!(emailLido != null && emailLido.matches("^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w+)+$"))) {
+      if (!InputValidator.isEmail(emailLido)) {
         request.setAttribute("messaggio", "Email del lido non valida");
         return view("respLidoModifica");
       }

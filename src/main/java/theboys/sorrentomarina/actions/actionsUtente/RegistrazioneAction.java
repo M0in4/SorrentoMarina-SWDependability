@@ -1,5 +1,6 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
+import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
 import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersUtente.TableTuristaManager;
@@ -33,7 +34,7 @@ public class RegistrazioneAction extends ChainableAction {
 
     String password = request.getParameter("password");
     if (!(password != null && password.length() >= 8 && !password.toUpperCase().equals(password)
-        && !password.toLowerCase().equals(password) && password.matches(".*[0-9].*"))) {
+        && !password.toLowerCase().equals(password) && InputValidator.containsDigit(password))) {
       request.setAttribute("messaggio", "Campo Password non valido");
       return view("registrazione");
     }
@@ -59,7 +60,7 @@ public class RegistrazioneAction extends ChainableAction {
     }
 
     String email = request.getParameter("email");
-    if (!(email != null && email.matches("^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w+)+$"))) {
+    if (!InputValidator.isEmail(email)) {
       request.setAttribute("messaggio", "Campo Email non valido");
       return view("registrazione");
     }

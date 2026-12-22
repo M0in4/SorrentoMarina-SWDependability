@@ -1,5 +1,6 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
+import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
 import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.Action;
 import theboys.sorrentomarina.managers.managersUtente.*;
@@ -27,14 +28,14 @@ public class ModificaCredenzialiAction implements Action {
   public String execute(HttpServletRequest request, HttpServletResponse response) {
     //prendo le due password
     String noOldPassword = request.getParameter("oldPassword");
-    if (!(noOldPassword != null && noOldPassword.length() >= 8 && noOldPassword.matches(".*[0-9].*"))) {
+    if (!(noOldPassword != null && noOldPassword.length() >= 8 && InputValidator.containsDigit(noOldPassword))) {
       request.setAttribute("messaggio", "Password Attuale non valida");
       return view("profilo");
     }
     String oldPassword = DigestUtils.sha1Hex(noOldPassword);
 
     String noNewPassword = request.getParameter("newPassword");
-    if (!(noNewPassword != null && noNewPassword.length() >= 8 && noNewPassword.matches(".*[0-9].*"))) {
+    if (!(noNewPassword != null && noNewPassword.length() >= 8 && InputValidator.containsDigit(noNewPassword))) {
       request.setAttribute("messaggio", "Nuova password non valida");
       return view("profilo");
     }
