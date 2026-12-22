@@ -6,9 +6,12 @@ import org.h2.tools.RunScript;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class MockConnection extends BasicDataSource {
   private static  MockConnection mockConnection = null;
@@ -45,11 +48,18 @@ public class MockConnection extends BasicDataSource {
    * @throws FileNotFoundException
    */
   public void initeDb() throws SQLException, FileNotFoundException {
-    mockConnection.getConnection().createStatement().execute("drop all objects delete files");
+    clearDb();
     Path path = Paths.get("src", "test", "resources", "backup.sql");
     String absolutePath = String.valueOf(path.toAbsolutePath());
     File file = new File(absolutePath);
-    RunScript.execute(mockConnection.getConnection(), new FileReader(file));
+    // Each connection goes back to the pool: an open session can hold H2 locks
+    // that block the next schema change forever.
+    try (Connection connection = mockConnection.getConnection();
+         FileReader script = new FileReader(file)) {
+      RunScript.execute(connection, script);
+    } catch (IOException e) {
+      throw new SQLException("Cannot read " + absolutePath, e);
+    }
   }
 
   /**
@@ -58,7 +68,10 @@ public class MockConnection extends BasicDataSource {
    * @throws SQLException
    */
   public void clearDb() throws SQLException {
-    mockConnection.getConnection().createStatement().execute("drop all objects delete files");
+    try (Connection connection = mockConnection.getConnection();
+         Statement statement = connection.createStatement()) {
+      statement.execute("drop all objects delete files");
+    }
   }
 
 }
