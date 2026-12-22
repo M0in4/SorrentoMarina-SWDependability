@@ -1,5 +1,6 @@
 package theboys.sorrentomarina.actions.actionsLido;
 
+import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
 import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersLido.LidoManager;
@@ -53,7 +54,7 @@ public class CreaLidoAction extends ChainableAction {
       }
 
       String emailLido = request.getParameter("emailLido");
-      if (!(emailLido != null && emailLido.matches("^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w+)+$"))) {
+      if (!InputValidator.isEmail(emailLido)) {
         request.setAttribute("messaggio", "Email del lido non valida");
         return view("creaLido");
       }
@@ -119,7 +120,7 @@ public class CreaLidoAction extends ChainableAction {
       }
 
       String emailResp = request.getParameter("emailResp");
-      if (!(emailResp != null && emailResp.matches("^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w+)+$"))) {
+      if (!InputValidator.isEmail(emailResp)) {
         request.setAttribute("messaggio", "Email del responsabile non valido");
         return view("creaLido");
       }
@@ -131,7 +132,7 @@ public class CreaLidoAction extends ChainableAction {
       }
 
       String passwordResp = request.getParameter("passwordResp");
-      if (!(passwordResp != null && passwordResp.length() >= 8 && passwordResp.matches(".*[0-9].*"))) {
+      if (!(passwordResp != null && passwordResp.length() >= 8 && InputValidator.containsDigit(passwordResp))) {
         request.setAttribute("messaggio", "Password del responsabile non valido");
         return view("creaLido");
       }

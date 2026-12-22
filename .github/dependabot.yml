@@ -12,6 +12,12 @@ updates:
       - "M0in4"
     labels:
       - "dependencies"
+    # One pull request for all minor and patch updates; major updates stay separate
+    groups:
+      maven-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
       prefix: "deps"
       include: "scope"
@@ -27,6 +33,12 @@ updates:
       - "M0in4"
     labels:
       - "dependencies"
+    # One pull request for all minor and patch updates; major updates stay separate
+    groups:
+      benchmarks-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
       prefix: "deps"
       include: "scope"
@@ -41,5 +53,11 @@ updates:
       - "M0in4"
     labels:
       - "dependencies"
+    # One pull request for all minor and patch updates; major updates stay separate
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
       prefix: "ci"
