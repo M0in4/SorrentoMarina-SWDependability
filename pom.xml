@@ -143,10 +143,12 @@
       <scope>test</scope>
     </dependency>
     <!-- Database leggero da usare in fase di testing-->
+    <!-- Kept on 2.3.232: with 2.5.x PIT minions hang on an H2 lock while the
+         test database is rebuilt, and the Mutation Testing job times out. -->
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
-      <version>2.5.252</version>
+      <version>2.3.232</version>
       <scope>test</scope>
     </dependency>
     <!-- Apache commons-Email-->
