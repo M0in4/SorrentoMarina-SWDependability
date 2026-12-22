@@ -107,7 +107,7 @@ jobs:
         path: ./github-pages
 
     - name: Deploy to GitHub Pages
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
       if: github.ref == 'refs/heads/main' && always()
       id: deployment
 
