@@ -59,7 +59,7 @@ jobs:
       run: mvn jacoco:report
 
     - name: Generate test report
-      uses: dorny/test-reporter@v2
+      uses: dorny/test-reporter@v3
       if: success() || failure()
       with:
         name: Maven Test Results
