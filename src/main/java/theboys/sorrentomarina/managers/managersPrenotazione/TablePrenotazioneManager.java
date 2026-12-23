@@ -186,8 +186,8 @@ public class TablePrenotazioneManager extends TableManager implements Prenotazio
    */
   @Override
   public float incassoLidoDa_A(int id_lido, String inizio, String fine) throws SQLException {
-    String sql = "SELECT sum(costo) AS costo FROM PRENOTAZIONE WHERE id_lido=" + id_lido + " AND data_inizio>='" + inizio + "' AND data_fine<='" + fine + "' ";
-    Prenotazione prenotazione = runner.query(sql, PRE_MAPPER);
+    String sql = "SELECT sum(costo) AS costo FROM PRENOTAZIONE WHERE id_lido=? AND data_inizio>=? AND data_fine<=?";
+    Prenotazione prenotazione = runner.query(sql, PRE_MAPPER, id_lido, inizio, fine);
     return prenotazione.getCosto();
   }
 
@@ -206,9 +206,9 @@ public class TablePrenotazioneManager extends TableManager implements Prenotazio
         + "       FROM OMBRELLONE AS o "
         + "       WHERE o.id_prenotazione IN ( SELECT p.id "
         + "                                    FROM PRENOTAZIONE AS p, LIDO AS l "
-        + "                                    WHERE p.id_lido =" + lido.getId() + " AND p.data_inizio>='"
-        + inizio + "' AND p.data_fine<='" + fine + "')";
-    List<Ombrellone> list = runner.query(sql, OMBRELLONE_MAPPER_LIST);
+        + "                                    WHERE p.id_lido =? AND p.data_inizio>=?"
+        + "                                    AND p.data_fine<=?)";
+    List<Ombrellone> list = runner.query(sql, OMBRELLONE_MAPPER_LIST, lido.getId(), inizio, fine);
     List<String> listString = new ArrayList<>();
     for (Ombrellone o : list) {
       listString.add(o.getNum_riga() + "_" + o.getNum_colonna());
@@ -230,9 +230,9 @@ public class TablePrenotazioneManager extends TableManager implements Prenotazio
         + "       FROM OMBRELLONE AS o "
         + "       WHERE o.id_prenotazione IN ( SELECT p.id "
         + "                                    FROM PRENOTAZIONE AS p, LIDO AS l "
-        + "                                    WHERE p.id_lido =" + idLido + " AND p.data_inizio>='"
-        + inizio + "' AND p.data_fine<='" + fine + "')";
-    List<Ombrellone> lista = runner.query(sql, OMBRELLONE_MAPPER_LIST);
+        + "                                    WHERE p.id_lido =? AND p.data_inizio>=?"
+        + "                                    AND p.data_fine<=?)";
+    List<Ombrellone> lista = runner.query(sql, OMBRELLONE_MAPPER_LIST, idLido, inizio, fine);
     return lista;
   }
 
