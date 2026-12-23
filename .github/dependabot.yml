@@ -18,6 +18,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # H2 2.5.x makes PIT hang on a database lock (see pom.xml): stay on 2.3.x
+    ignore:
+      - dependency-name: "com.h2database:h2"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
     commit-message:
       prefix: "deps"
       include: "scope"
