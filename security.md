@@ -42,7 +42,7 @@ Minor e patch di ogni ecosistema arrivano in una sola PR di gruppo, i major rest
 
 ## Metriche
 
-Al 22 dicembre 2026.
+Al 23 dicembre 2026.
 
 | Strumento | Trovati | Risolti | Aperti |
 |---|---|---|---|
@@ -61,4 +61,4 @@ Al 22 dicembre 2026.
 |---|---|
 | Dependabot, dalla prima analisi al merge | 4 minuti |
 | CodeQL high e medium | 66 minuti |
-| 8 PR Dependabot di aggiornamento | unite in 1 giorno |
+| 13 PR Dependabot di aggiornamento | unite in 2 giorni |

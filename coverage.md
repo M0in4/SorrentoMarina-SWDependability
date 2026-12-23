@@ -1,6 +1,6 @@
 # Copertura del codice
 
-La copertura è misurata con JaCoCo 0.8.16 sui test di unità e di integrazione (517 test). Il report locale si genera con:
+La copertura è misurata con JaCoCo 0.8.16 sui test di unità e di integrazione (548 test). Il report locale si genera con:
 
 ```bash
 mvn clean verify
@@ -28,12 +28,14 @@ La configurazione ereditata usava una sola regola su tutto il progetto (`BUNDLE`
 
 ## Risultati
 
+Dati al 23 dicembre 2026.
+
 | Misura | Valore |
 |---|---|
-| Righe | 1503 su 1539 (97,7%) |
-| Branch | 386 su 402 (96,0%) |
-| Metodi | 359 su 361 (99,4%) |
-| Classi | 71 su 71 (100%) |
+| Righe | 1508 su 1558 (96,8%) |
+| Branch | 399 su 416 (95,9%) |
+| Metodi | 367 su 369 (99,5%) |
+| Classi | 72 su 72 (100%) |
 
 Tutti i package rispettano le soglie. I più vicini al limite sono:
 
@@ -41,6 +43,7 @@ Tutti i package rispettano le soglie. I più vicini al limite sono:
 |---|---|---|
 | `actionsAnnuncio` | 94,6% | 76,9% |
 | `actionsRecensione` | 90,1% | 92,9% |
+| `actionsPrenotazione` | 90,9% | 93,3% |
 | `managersPrenotazione` | 98,6% | 91,7% |
 
 Le classi con la copertura più bassa:
@@ -48,13 +51,14 @@ Le classi con la copertura più bassa:
 | Classe | Righe coperte |
 |---|---|
 | `MostraPrevisioni` | 1 su 2 |
+| `SendMail` | 14 su 27 |
 | `EliminaAnnuncioRespLido` | 5 su 8 |
 | `RimuoviRecensioneAction` | 5 su 8 |
 | `MostraFormRecensione` | 6 su 9 |
 | `RimuoviLidoAction` | 8 su 11 |
 | `MostraModificaLido` | 11 su 14 |
 
-Nella maggior parte di queste classi le righe scoperte sono il blocco `catch (SQLException)`, che stampa l'errore e restituisce la pagina 500. I test usano un database H2 funzionante, quindi quel ramo non viene mai eseguito.
+Nella maggior parte di queste classi le righe scoperte sono il blocco `catch (SQLException)`, che stampa l'errore e restituisce la pagina 500. I test usano un database H2 funzionante, quindi quel ramo non viene mai eseguito. In `SendMail` è scoperto l'invio vero e proprio, che richiede un server SMTP: i test controllano solo le credenziali mancanti e la scelta del mittente.
 
 Due metodi non sono mai eseguiti dai test:
 

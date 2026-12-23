@@ -26,14 +26,16 @@ La configurazione ereditata aveva PIT 1.15.0 e una soglia del 50%. Ho portato la
 
 ## Risultati
 
-| Misura | Primo giro | Dopo i nuovi test |
-|---|---|---|
-| Mutanti generati | 727 | 727 |
-| Uccisi | 457 | 599 |
-| Sopravvissuti | 240 | 108 |
-| Senza copertura | 30 | 20 |
-| Mutation score | 63% | 82% |
-| Test strength | 66% | 85% |
+| Misura | Primo giro | Dopo i nuovi test | 23 dicembre 2026 |
+|---|---|---|---|
+| Mutanti generati | 727 | 727 | 741 |
+| Uccisi | 457 | 599 | 612 |
+| Sopravvissuti | 240 | 108 | 105 |
+| Senza copertura | 30 | 20 | 24 |
+| Mutation score | 63% | 82% | 83% |
+| Test strength | 66% | 85% | 85% |
+
+L'ultima colonna tiene conto del codice e dei test aggiunti nei laboratori successivi.
 
 Al primo giro la copertura delle righe era già al 97%, ma solo due mutanti su tre venivano scoperti. Molti test eseguivano un'action e controllavano soltanto la pagina restituita.
 
@@ -51,7 +53,7 @@ Per la dashboard ho aggiunto prenotazioni al database di test: con una sola pren
 
 ## Mutanti rimasti
 
-Dei 128 mutanti non uccisi:
+Dei 129 mutanti non uccisi oggi:
 
 - 43 tolgono una chiamata a `request.setAttribute` e 12 a `response.setStatus`: i test non verificano questi effetti;
 - 18 tolgono `printStackTrace` nei blocchi `catch`. Sono mutanti equivalenti: la stampa non cambia il comportamento, quindi nessun test può distinguerli;
@@ -64,10 +66,10 @@ Package con il punteggio più basso:
 |---|---|
 | `actionsRecensione` | 19/36 (53%) |
 | `actionsAnnuncio` | 32/59 (54%) |
-| `actionsPrenotazione` | 59/85 (69%) |
-| `actionsUtente` | 100/129 (78%) |
+| `actionsPrenotazione` | 65/92 (71%) |
+| `actionsUtente` | 99/128 (77%) |
 
-I modelli, `actionsUtils` e i manager di annunci e recensioni sono al 100%.
+I modelli e i manager di annunci, recensioni e utenti sono al 100%.
 
 Scrivendo i test per la dashboard ho notato un probabile difetto in `TablePrenotazioneManager.getAffluenza()`: il secondo ciclo, sulle date di fine, legge `getData_inizio()` e somma i conteggi sotto una chiave `null`. Di fatto vengono contate solo le date di inizio. Non l'ho corretto in questo laboratorio.
 
@@ -77,7 +79,7 @@ PIT esegue la suite centinaia di volte, quindi ha un workflow separato, `mutatio
 
 ## Piano di miglioramento
 
-1. Verificare `setAttribute` e `setStatus` nei test di `EseguiPrenotazioneAction` (12 mutanti), `RegistrazioneAction` (9), `ModificaAnnuncioRespLidoAction` (8) e `CreaAnnuncioAction` (7), come già fatto per le cinque classi sopra.
+1. Verificare `setAttribute` e `setStatus` nei test di `EseguiPrenotazioneAction` (11 mutanti), `RegistrazioneAction` (9), `ModificaAnnuncioRespLidoAction` (8) e `CreaAnnuncioAction` (7), come già fatto per le cinque classi sopra.
 2. Aggiungere test sui valori limite delle regole di lunghezza di annunci e recensioni.
 3. Coprire i blocchi `catch` con un `DataSource` che lancia `SQLException`.
 4. Escludere `printStackTrace` dalle mutazioni con `avoidCallsTo`, oppure sostituirlo con un logger, così il punteggio misura solo mutanti che un test può uccidere.

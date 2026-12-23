@@ -5,7 +5,7 @@
 [![Docker Build](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/docker-build.yml/badge.svg)](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/docker-build.yml)
 [![Code Coverage](https://codecov.io/gh/M0in4/SorrentoMarina-SWDependability/branch/main/graph/badge.svg)](https://codecov.io/gh/M0in4/SorrentoMarina-SWDependability)
 [![Mutation Testing](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/mutation.yml/badge.svg)](https://github.com/M0in4/SorrentoMarina-SWDependability/actions/workflows/mutation.yml)
-[![Mutation Score](https://img.shields.io/badge/mutation%20score-82%25-brightgreen)](mutation.md)
+[![Mutation Score](https://img.shields.io/badge/mutation%20score-83%25-brightgreen)](mutation.md)
 
 Piattaforma web per la gestione e prenotazione dei lidi balneari presenti all'interno del consorzio SorrentoMarina.
 

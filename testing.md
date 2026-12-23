@@ -1,6 +1,6 @@
 # Test di SorrentoMarina
 
-I test di unità usano JUnit 6.1.3 e Mockito 5.24.0. Si eseguono con:
+I test di unità usano JUnit 6.1.3 e Mockito 5.25.0. Si eseguono con:
 
 ```bash
 mvn clean test
@@ -12,7 +12,7 @@ Il comando esegue anche Checkstyle e genera il report di copertura JaCoCo in `ta
 
 Il progetto usava JUnit 5.7 e Mockito 3.6. Ho sostituito le due dipendenze di JUnit con l'aggregatore `junit-jupiter` e Mockito con `mockito-junit-jupiter`, che porta anche l'estensione per JUnit.
 
-Dopo l'aggiornamento 54 test fallivano già nel setup. Selenium 3 porta con sé Byte Buddy 1.8, che non riconosce Java 21, e Maven sceglieva quella versione al posto della 1.17 richiesta da Mockito. Ho fissato Byte Buddy a 1.17.7 nella sezione `dependencyManagement`.
+Dopo l'aggiornamento 54 test fallivano già nel setup. Selenium 3 porta con sé Byte Buddy 1.8, che non riconosce Java 21, e Maven sceglieva quella versione al posto della 1.17 richiesta da Mockito. Ho fissato la versione di Byte Buddy nella sezione `dependencyManagement`. In seguito Dependabot ha aggiornato Byte Buddy alla 1.18.17 e Selenium alla 4.55.0.
 
 Con Java 21 Mockito si collegava da solo alla JVM durante i test e il log mostrava un avviso. Ora surefire lo carica come Java agent all'avvio, con `-Xshare:off` per evitare l'avviso sulla cache delle classi. Ho aggiunto anche `slf4j-nop` solo per i test, per togliere l'avviso di SLF4J senza un logger.
 
@@ -33,6 +33,8 @@ Nei test nuovi richiesta, risposta, sessione e configurazione della servlet sono
 Ogni test controlla un risultato preciso con `assertEquals` o `verify`, non solo l'assenza di eccezioni. Le classi esistenti condividono mock statici creati una volta per classe, quindi un `verify` vedrebbe anche le chiamate degli altri test. I test nuovi creano mock propri. Un test modifica la password nel database H2 e un altro dipendeva dall'ordine di esecuzione: ora il test prepara da solo la password di partenza.
 
 ## Copertura
+
+Valori misurati alla fine di questo lavoro; quelli aggiornati sono in [coverage.md](coverage.md).
 
 | | Prima | Dopo |
 |---|---|---|
