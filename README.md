@@ -23,6 +23,10 @@ Piattaforma web per la gestione e prenotazione dei lidi balneari presenti all'in
 
 [Microbenchmark con JMH](benchmarking.md)
 
+[Sicurezza del codice](security.md)
+
+[Sicurezza e qualità: GitGuardian, Snyk e SonarQube Cloud](Security_and_Quality.md)
+
 # Test
 
 I test di unità usano JUnit 6 e Mockito 5. Per eseguirli con il report di copertura JaCoCo:
