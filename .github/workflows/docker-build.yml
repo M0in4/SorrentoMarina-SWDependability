@@ -19,7 +19,7 @@ jobs:
   build-docker:
     runs-on: ubuntu-latest
     name: Build and push Docker image
-    # Two workflows are named "CI/CD Pipeline": publish only after a successful push run of ci.yml
+    # Publish only after a successful push run of ci.yml
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&

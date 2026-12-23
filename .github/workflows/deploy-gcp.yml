@@ -10,6 +10,9 @@ env:
   DEPLOYMENT_NAME: sorrentomarina
   IMAGE: sorrentomarina
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: Deploy to GKE
