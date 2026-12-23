@@ -16,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TablePrenotazioneManagerTest extends IntegrationTestCase{
+  private static final String SQL_INJECTION = "2020-06-09' OR '1'='1";
+
   TablePrenotazioneManager manager ;
 
   /**
@@ -170,6 +172,38 @@ public class TablePrenotazioneManagerTest extends IntegrationTestCase{
     manager = new TablePrenotazioneManager(mockDb);
     List<Ombrellone> list=manager.ombrelloniListOccupati("2020-06-09","2020-06-09",1);
     assertEquals(1, list.size(), "It should return 1");
+  }
+
+  /**
+   * Una data contenente SQL deve essere trattata come valore, non come codice:
+   * il database la rifiuta perche' non e' una data valida
+   */
+  @Test
+  public void incassoLidoDaASqlInjectionTest() {
+    manager = new TablePrenotazioneManager(mockDb);
+    assertThrows(SQLException.class, () -> manager.incassoLidoDa_A(1, "2020-06-09", SQL_INJECTION),
+        "It should reject a date containing SQL");
+  }
+
+  /**
+   * Una data contenente SQL non deve restituire tutti gli ombrelloni
+   */
+  @Test
+  public void ombrelloniOccupatiSqlInjectionTest() {
+    manager = new TablePrenotazioneManager(mockDb);
+    Lido lido = new Lido(1, "Nome1", "Indirizzo1", "Telefono1", "email1", "logo1", 12.5F, 4, 5, 1, 1);
+    assertThrows(SQLException.class, () -> manager.ombrelloniOccupati("2020-06-09", SQL_INJECTION, lido),
+        "It should reject a date containing SQL");
+  }
+
+  /**
+   * Una data contenente SQL non deve restituire tutti gli ombrelloni
+   */
+  @Test
+  public void ombrelloniListOccupatiSqlInjectionTest() {
+    manager = new TablePrenotazioneManager(mockDb);
+    assertThrows(SQLException.class, () -> manager.ombrelloniListOccupati("2020-06-09", SQL_INJECTION, 1),
+        "It should reject a date containing SQL");
   }
 
   /**
