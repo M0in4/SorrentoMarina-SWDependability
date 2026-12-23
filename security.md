@@ -12,7 +12,7 @@ Il workflow `.github/workflows/codeql-analysis.yml` usa il setup avanzato di Cod
 
 ## Secret scanning
 
-Secret scanning e push protection sono attivi (Settings > Advanced Security). Un push che contiene un segreto riconosciuto viene bloccato prima di arrivare su GitHub. Non ho definito pattern personalizzati: l'unico segreto del progetto, la password SMTP, ora non sta nel codice. Le password locali del database stanno in `secrets/`, esclusa da Git.
+Secret scanning e push protection sono attivi (Settings > Advanced Security). Un push che contiene un segreto riconosciuto viene bloccato prima di arrivare su GitHub. Non ho definito pattern personalizzati. GitHub non ha trovato segreti; quelli rilevati da GitGuardian sono in [Security_and_Quality.md](Security_and_Quality.md). Le password locali del database stanno in `secrets/`, esclusa da Git.
 
 ## Dependabot
 
