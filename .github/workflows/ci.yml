@@ -81,6 +81,8 @@ jobs:
         uses: snyk/actions/maven@v1
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          # setup-java exports the runner path, which does not exist inside the Snyk container
+          JAVA_HOME: /opt/java/openjdk
         with:
           args: --severity-threshold=high
 
