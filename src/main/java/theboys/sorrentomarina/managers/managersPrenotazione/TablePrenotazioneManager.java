@@ -242,34 +242,28 @@ public class TablePrenotazioneManager extends TableManager implements Prenotazio
    * @return l'ultima prenotazione effettuata
    * @throws SQLException
    */
+  @Override
   public int ultimateId() throws SQLException {
     Prenotazione prenotazione = runner.query("SELECT max(id) AS id FROM PRENOTAZIONE", PRE_MAPPER);
     return prenotazione.getId();
   }
 
   /**
-   * Ricerca il numero di prenotazioni effettuate per ogni giorno della settimana.
+   * Conta, per ogni giorno della settimana, le prenotazioni che iniziano e quelle che finiscono.
    *
    * @return una map contentente numero prenotazioni per giorno
    * @throws SQLException
    */
+  @Override
   public HashMap<String,Integer> getAffluenza() throws SQLException {
     HashMap<String,Integer> map = new HashMap<>();
     List<Prenotazione> prenotazione = runner.query("select count(id) as num_posti,DAYNAME(data_inizio) as data_inizio from PRENOTAZIONE group by DAYNAME(data_inizio)", PRE_MAPPER_LIST);
-    for(Prenotazione p : prenotazione) {
-      if (map.containsKey(p.getData_inizio())) {
-        map.put(p.getData_inizio(), map.get(p.getData_inizio()) + p.getNum_posti());
-      } else {
-        map.put(p.getData_inizio(), p.getNum_posti());
-      }
+    for (Prenotazione p : prenotazione) {
+      map.merge(p.getData_inizio(), p.getNum_posti(), Integer::sum);
     }
     prenotazione = runner.query("select count(id) as num_posti,DAYNAME(data_fine) as data_fine from PRENOTAZIONE group by DAYNAME(data_fine)", PRE_MAPPER_LIST);
-    for(Prenotazione p : prenotazione) {
-      if (map.containsKey(p.getData_inizio())) {
-        map.put(p.getData_inizio(), map.get(p.getData_inizio()) + p.getNum_posti());
-      } else {
-        map.put(p.getData_inizio(), p.getNum_posti());
-      }
+    for (Prenotazione p : prenotazione) {
+      map.merge(p.getData_fine(), p.getNum_posti(), Integer::sum);
     }
     return map;
   }

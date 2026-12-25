@@ -231,6 +231,26 @@ public class TablePrenotazioneManagerTest extends IntegrationTestCase{
   }
 
   /**
+   * Controlla che una prenotazione su due giorni conti sia il giorno di inizio sia quello di fine
+   * @throws SQLException
+   */
+  @Test
+  public void getAffluenzaCountsStartAndEndDays() throws SQLException {
+    manager = new TablePrenotazioneManager(mockDb);
+    HashMap<String,Integer> before = manager.getAffluenza();
+
+    // 2020-06-01 is a Monday, 2020-06-05 is a Friday
+    manager.create("2020-06-01", "2020-06-05", 1, 10, "AFFL01", 1, 1);
+    HashMap<String,Integer> after = manager.getAffluenza();
+    // The other tests of this class count the bookings
+    manager.delete(manager.ultimateId());
+
+    assertEquals(before.getOrDefault("Monday", 0) + 1, after.get("Monday"));
+    assertEquals(before.getOrDefault("Friday", 0) + 1, after.get("Friday"));
+    assertFalse(after.containsKey(null), "Every booking must be counted under a weekday");
+  }
+
+  /**
    * Controlla se il codice prenotazione è presente
    * @throws SQLException
    */
