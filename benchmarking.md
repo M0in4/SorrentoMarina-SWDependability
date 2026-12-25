@@ -17,7 +17,7 @@ Va lanciato dalla cartella del progetto: il database H2 dei test usa percorsi re
 ## Metodi misurati e perché
 
 - `Router.handleRoute`: eseguito a ogni richiesta HTTP. Il router ha le stesse 39 route del `FrontController`; misuro una route esistente e una sconosciuta.
-- `DigestUtils.sha1Hex`: l'hash della password a ogni login, registrazione e cambio di credenziali. Lo confronto con `sha256Hex`, con una password corta e una lunga (`@Param`).
+- L'hash della password a ogni login, registrazione e cambio di credenziali, con una password corta e una lunga (`@Param`). Confronto SHA-1, usato dal progetto di partenza, SHA-256 e bcrypt, usato oggi.
 - Query su H2 di `TableLidoManager` (`retriveAll`, `retriveByServizi` senza filtri e con tutti e sette) e `TablePrenotazioneManager.getAffluenza`: la ricerca in homepage e la dashboard dell'ente.
 
 I metodi restituiscono sempre il risultato, perché il JIT non elimini il lavoro come codice morto.
@@ -36,15 +36,18 @@ Warm-up di 3 iterazioni da 1 s, misura di 5 iterazioni da 1 s, 2 fork, modalità
 | SHA-256, password corta / lunga | 80,9 ± 0,3 / 78,1 ± 0,8 ns |
 | `retriveAll` | 4,57 ± 0,22 µs |
 | `retriveByServizi`, nessun filtro / sette filtri | 4,97 ± 0,46 / 2,09 ± 0,12 µs |
-| `getAffluenza` | 3,90 ± 0,67 µs |
+| `getAffluenza` | 4,58 ± 0,22 µs |
+| bcrypt, password corta / lunga | 70,4 ± 1,8 / 70,9 ± 1,0 ms |
 
-Router e hash costano nanosecondi. Le query costano microsecondi già su H2 in memoria, e con MySQL in rete molto di più: il collo di bottiglia è l'accesso ai dati. Il tempo cresce con le righe trasformate in oggetti, non con la costruzione dell'SQL. La route sconosciuta costa 0,6 ns in più perché crea ogni volta un nuovo `NotFoundAction`.
+Le ultime due righe sono state misurate dopo la correzione di `getAffluenza` e il passaggio a bcrypt.
 
-SHA-1 con la password corta è più lento che con la lunga, anche se entrambe stanno in un blocco. Con il JIT C2 (`-XX:-UseJVMCICompiler`) scende a 100 ± 38 ns, con iterazioni tra 75 e 143 ns: l'anomalia dipende dal JIT, non dall'algoritmo. SHA-256 non costerebbe nulla in più.
+Router e hash SHA costano nanosecondi. bcrypt è circa 500.000 volte più lento di SHA-1, ed è voluto: 70 ms non pesano su un login, ma rallentano chi prova molte password. Le query costano microsecondi già su H2 in memoria, e con MySQL in rete molto di più. Il tempo cresce con le righe trasformate in oggetti, non con la costruzione dell'SQL.
+
+SHA-1 con la password corta è più lento che con la lunga, anche se entrambe stanno in un blocco. Con il JIT C2 (`-XX:-UseJVMCICompiler`) scende a 100 ± 38 ns: l'anomalia dipende dal JIT, non dall'algoritmo.
 
 ## JU2JMH
 
-Ho convertito `RouterTest` e `ServizioTest`, deterministici e senza effetti collaterali. Il tool richiede Java 17 e ha copiato in output anche gli altri test, che ho cancellato. I benchmark generati eseguono a ogni operazione il test intero, asserzioni comprese: 52-56 ns contro i 2,9 ns di `handleRoute` misurato direttamente, e circa 1.680 ns per i test con un mock Mockito. Servono a trovare i test costosi; per misurare un metodo serve un benchmark scritto a mano.
+Ho convertito `RouterTest` e `ServizioTest`, deterministici e senza effetti collaterali. Il tool richiede Java 17. I benchmark generati eseguono a ogni operazione il test intero, asserzioni comprese: 52-56 ns contro i 2,9 ns di `handleRoute` misurato direttamente, e circa 1.680 ns per i test con un mock Mockito. Servono a trovare i test costosi; per misurare un metodo serve un benchmark scritto a mano.
 
 ## AMBER
 
@@ -66,4 +69,4 @@ Il modello ha fermato il warm-up appena possibile, dopo circa 10 s per fork; la 
 
 ## Miglioramenti
 
-Nessuna modifica al codice: nessun metodo misurato è un collo di bottiglia. Candidati: un solo `NotFoundAction` condiviso nel router, il passaggio a SHA-256, utile soprattutto per la sicurezza, e una sola query in `getAffluenza`, che oggi ne fa due e somma le date di fine sotto una chiave sbagliata.
+Nessuna ottimizzazione: nessun metodo misurato è un collo di bottiglia. Candidati: un solo `NotFoundAction` condiviso nel router e una sola query in `getAffluenza`, che oggi ne fa due.

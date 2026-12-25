@@ -1,6 +1,6 @@
 # Copertura del codice
 
-La copertura è misurata con JaCoCo 0.8.16 sui test di unità e di integrazione (548 test). Il report locale si genera con:
+La copertura è misurata con JaCoCo 0.8.16 sui test di unità e di integrazione (573 test). Il report locale si genera con:
 
 ```bash
 mvn clean verify
@@ -28,23 +28,22 @@ La configurazione ereditata usava una sola regola su tutto il progetto (`BUNDLE`
 
 ## Risultati
 
-Dati al 23 dicembre 2026.
+Dati al 25 dicembre 2026.
 
 | Misura | Valore |
 |---|---|
-| Righe | 1508 su 1558 (96,8%) |
-| Branch | 399 su 416 (95,9%) |
-| Metodi | 367 su 369 (99,5%) |
-| Classi | 72 su 72 (100%) |
+| Righe | 1524 su 1562 (97,6%) |
+| Branch | 399 su 412 (96,8%) |
+| Metodi | 372 su 375 (99,2%) |
+| Classi | 73 su 73 (100%) |
 
 Tutti i package rispettano le soglie. I più vicini al limite sono:
 
 | Package | Righe | Branch |
 |---|---|---|
-| `actionsAnnuncio` | 94,6% | 76,9% |
-| `actionsRecensione` | 90,1% | 92,9% |
-| `actionsPrenotazione` | 90,9% | 93,3% |
-| `managersPrenotazione` | 98,6% | 91,7% |
+| `actionsAnnuncio` | 100% | 76,9% |
+| `actionsRecensione` | 93,8% | 92,9% |
+| `actionsPrenotazione` | 91,1% | 93,8% |
 
 Le classi con la copertura più bassa:
 
@@ -52,18 +51,18 @@ Le classi con la copertura più bassa:
 |---|---|
 | `MostraPrevisioni` | 1 su 2 |
 | `SendMail` | 14 su 27 |
-| `EliminaAnnuncioRespLido` | 5 su 8 |
-| `RimuoviRecensioneAction` | 5 su 8 |
 | `MostraFormRecensione` | 6 su 9 |
-| `RimuoviLidoAction` | 8 su 11 |
 | `MostraModificaLido` | 11 su 14 |
+| `ControllaDisponibilitaAction` | 14 su 17 |
 
 Nella maggior parte di queste classi le righe scoperte sono il blocco `catch (SQLException)`, che stampa l'errore e restituisce la pagina 500. I test usano un database H2 funzionante, quindi quel ramo non viene mai eseguito. In `SendMail` è scoperto l'invio vero e proprio, che richiede un server SMTP: i test controllano solo le credenziali mancanti e la scelta del mittente.
 
-Due metodi non sono mai eseguiti dai test:
+Oltre alla lambda di un errore impossibile in `RegistrazioneAction`, due metodi non sono mai eseguiti dai test:
 
 - `MostraPrevisioni.execute`: il suo test chiama solo il metodo `view` della classe base, non l'action;
 - `TableTuristaManager.create`: la registrazione è testata tramite `RegistrazioneAction`, ma nessun test crea un turista direttamente dal manager.
+
+I test Selenium non entrano in questi numeri: il codice gira nel container di Tomcat, senza l'agente JaCoCo.
 
 ## Integrazione continua
 
@@ -73,7 +72,7 @@ Rispetto alla traccia ho aggiornato le azioni alle versioni correnti. `codecov/t
 
 ## Piano di miglioramento
 
-1. Coprire i blocchi `catch` con un `DataSource` che lancia `SQLException`, come già fatto per `CreaLidoAction`, `ModificaLidoAction`, `WelcomeAction` e `MostraDashboardEnteAction`. Le prime classi sono `EliminaAnnuncioRespLido`, `RimuoviRecensioneAction`, `RimuoviLidoAction` e `MostraModificaLido`.
+1. Coprire i blocchi `catch` con un `DataSource` che lancia `SQLException`, come già fatto per `CreaLidoAction`, `ModificaLidoAction`, `WelcomeAction`, `MostraDashboardEnteAction` e le action che eliminano lidi, annunci e recensioni. Le prossime sono `MostraFormRecensione`, `MostraModificaLido` e `ControllaDisponibilitaAction`.
 2. Correggere il test di `MostraPrevisioni` perché chiami `execute`.
 3. Aggiungere un test di `TableTuristaManager.create` che crea un turista e lo rilegge dal database.
 4. Portare i branch di `actionsAnnuncio` sopra l'80%, coprendo i controlli su titolo, contenuto e foto (valore mancante e lunghezza al limite) in `CreaAnnuncioAction` e `ModificaAnnuncioRespLidoAction`.

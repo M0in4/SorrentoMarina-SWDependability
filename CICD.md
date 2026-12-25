@@ -40,10 +40,11 @@ SonarQube applica il proprio quality gate sul codice nuovo e lo mostra nella sua
 - `codeql-analysis.yml`: analisi di sicurezza del codice su push, pull request e ogni lunedì.
 - `dependabot-alerts.yml`: fallisce se ci sono alert Dependabot aperti.
 - `mutation.yml`: mutation testing a ogni push su `main`.
+- `e2e.yml`: test Selenium contro applicazione e MySQL avviati con Docker Compose, su push e pull request.
 - `docker-build.yml`: pubblica l'immagine su Docker Hub, solo dopo un'esecuzione riuscita di `ci.yml` su `main`.
 
 I dettagli sono in [testing.md](testing.md), [coverage.md](coverage.md), [mutation.md](mutation.md), [Docker.md](Docker.md), [security.md](security.md) e [Security_and_Quality.md](Security_and_Quality.md).
 
 ## Risultato
 
-Al 23 dicembre 2026 la suite conta 548 test, senza errori, fallimenti o test saltati. L'ultima esecuzione su `main` è verde.
+Al 25 dicembre 2026 la suite conta 573 test, più 36 test end-to-end, senza errori, fallimenti o test saltati.

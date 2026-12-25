@@ -52,12 +52,14 @@ Analisi della CI su `src/main` e `src/test`, commit `67b80df`.
 | Duplicazione | 3,6% |
 
 - 38 bug su 61 sono campi dei form senza etichetta, un problema di accessibilità. Altri sono in librerie CSS e JavaScript di terzi.
-- 18 vulnerabilità su 30 sono chiamate a `printStackTrace`, 7 riguardano hash deboli: le password sono salvate con SHA-1.
+- 18 vulnerabilità su 30 sono chiamate a `printStackTrace`, 7 riguardano hash deboli: le password erano salvate con SHA-1.
 - Il quality gate passa perché valuta il codice nuovo, non quello ereditato.
 
 La prima analisi automatica contava 78 bug e 37 vulnerabilità. Il calo non è un miglioramento: la CI analizza meno file. Inoltre SonarQube ha segnato la SQL injection come risolta prima della correzione. La prova che il difetto è chiuso sono i test, non il contatore.
 
-**Prossimi interventi**, in ordine: sostituire SHA-1 con un hash per password come bcrypt, usare un logger al posto di `printStackTrace`, aggiungere le etichette ai form.
+**Password.** Dopo questa analisi ho sostituito SHA-1 con bcrypt (classe `PasswordHasher`, costo 10). SHA-1 è veloce e senza sale: chi ruba il database prova miliardi di password al secondo. I vecchi hash non sono più accettati, quindi un database già creato va ricreato.
+
+**Prossimi interventi**: usare un logger al posto di `printStackTrace`, aggiungere le etichette ai form.
 
 ## Lezioni apprese
 
