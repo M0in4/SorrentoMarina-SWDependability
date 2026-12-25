@@ -42,13 +42,13 @@ Minor e patch di ogni ecosistema arrivano in una sola PR di gruppo, i major rest
 
 ## Metriche
 
-Al 23 dicembre 2026.
+Al 25 dicembre 2026.
 
 | Strumento | Trovati | Risolti | Aperti |
 |---|---|---|---|
 | CodeQL, high | 16 | 16 | 0 |
 | CodeQL, medium | 1 | 1 | 0 |
-| CodeQL, note | 11 | 0 | 11 |
+| CodeQL, note | 11 | 11 | 0 |
 | Secret scanning | 0 | 0 | 0 |
 | Dependabot, critical | 5 | 5 | 0 |
 | Dependabot, high | 5 | 5 | 0 |

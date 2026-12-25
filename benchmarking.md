@@ -12,7 +12,7 @@ mvn -f benchmarks/pom.xml package
 java -jar benchmarks/target/benchmarks.jar "Router|PasswordHash|DatabaseQuery"
 ```
 
-Va lanciato dalla cartella del progetto: il database H2 dei test usa percorsi relativi. JVM: GraalVM JDK 21.0.7, Mac M3.
+Va lanciato dalla cartella del progetto: i dati di prova si leggono da un percorso relativo. JVM: GraalVM JDK 21.0.7, Mac M3.
 
 ## Metodi misurati e perché
 
@@ -41,7 +41,7 @@ Warm-up di 3 iterazioni da 1 s, misura di 5 iterazioni da 1 s, 2 fork, modalità
 
 Le ultime due righe sono state misurate dopo la correzione di `getAffluenza` e il passaggio a bcrypt.
 
-Router e hash SHA costano nanosecondi. bcrypt è circa 500.000 volte più lento di SHA-1, ed è voluto: 70 ms non pesano su un login, ma rallentano chi prova molte password. Le query costano microsecondi già su H2 in memoria, e con MySQL in rete molto di più. Il tempo cresce con le righe trasformate in oggetti, non con la costruzione dell'SQL.
+Router e hash SHA costano nanosecondi. bcrypt è circa 500.000 volte più lento di SHA-1, ed è voluto: 70 ms non pesano su un login, ma rallentano chi prova molte password. Le query costano microsecondi già su H2 locale, e con MySQL in rete molto di più. Il tempo cresce con le righe trasformate in oggetti, non con la costruzione dell'SQL.
 
 SHA-1 con la password corta è più lento che con la lunga, anche se entrambe stanno in un blocco. Con il JIT C2 (`-XX:-UseJVMCICompiler`) scende a 100 ± 38 ns: l'anomalia dipende dal JIT, non dall'algoritmo.
 

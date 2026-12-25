@@ -20,7 +20,7 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage
 | `timeoutConstant` / `timeoutFactor` | 5000 ms / 1.5 |
 | `outputFormats` | XML, HTML |
 
-Uso l'insieme di mutatori predefinito di PIT: condizioni negate, confini delle condizioni, operazioni matematiche, chiamate a metodi `void` rimosse e valori di ritorno sostituiti. Il timeout ferma i mutanti che creano cicli infiniti; PIT li conta come uccisi.
+Uso l'insieme di mutatori predefinito di PIT: condizioni negate, confini delle condizioni, operazioni matematiche, chiamate a metodi `void` rimosse e valori di ritorno sostituiti. Il timeout ferma i cicli infiniti, contati come uccisi.
 
 La configurazione ereditata aveva PIT 1.15.0 e una soglia del 50%. Ho portato la soglia all'80% come chiede la traccia.
 
@@ -75,7 +75,9 @@ Scrivendo i test per la dashboard ho notato un difetto in `TablePrenotazioneMana
 
 ## Integrazione continua
 
-PIT esegue la suite centinaia di volte, quindi ha un workflow separato, `mutation.yml`, come suggerisce la traccia. Parte a ogni push su `main` e a mano da GitHub Actions, fallisce sotto l'80% e salva il report come artifact `pit-reports`. Il servizio di badge indicato nella traccia (`badge.pitest.org`) non risponde: nel README uso il badge di stato del workflow e un badge statico con l'ultimo punteggio.
+PIT esegue la suite centinaia di volte, quindi ha un workflow separato, `mutation.yml`, come suggerisce la traccia. Parte a ogni push su `main` e a mano da GitHub Actions, fallisce sotto l'80% e salva il report come artifact `pit-reports`. Il servizio di badge della traccia (`badge.pitest.org`) non risponde: nel README uso il badge del workflow e uno statico con il punteggio.
+
+Un giro ha dato un falso 94%: il file H2 dei test si era corrotto e PIT conta come uccisi i mutanti con `RUN_ERROR`. Ora il database dei test è in memoria e il workflow fallisce se trova un `RUN_ERROR`.
 
 ## Piano di miglioramento
 

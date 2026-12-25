@@ -57,7 +57,7 @@ Analisi della CI su `src/main` e `src/test`, commit `67b80df`.
 
 La prima analisi automatica contava 78 bug e 37 vulnerabilità. Il calo non è un miglioramento: la CI analizza meno file. Inoltre SonarQube ha segnato la SQL injection come risolta prima della correzione. La prova che il difetto è chiuso sono i test, non il contatore.
 
-**Password.** Dopo questa analisi ho sostituito SHA-1 con bcrypt (classe `PasswordHasher`, costo 10). SHA-1 è veloce e senza sale: chi ruba il database prova miliardi di password al secondo. I vecchi hash non sono più accettati, quindi un database già creato va ricreato.
+**Password.** Dopo questa analisi ho sostituito SHA-1 con bcrypt (classe `PasswordHasher`, costo 10). SHA-1 è veloce e senza sale: chi ruba il database prova miliardi di password al secondo. I vecchi hash non sono più accettati, quindi un database già creato va ricreato. Nell'analisi del 25 dicembre le vulnerabilità sono scese da 30 a 23.
 
 **Prossimi interventi**: usare un logger al posto di `printStackTrace`, aggiungere le etichette ai form.
 
