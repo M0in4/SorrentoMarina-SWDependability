@@ -49,7 +49,7 @@ public class WelcomeAction implements Action {
 
       // se è stato inserito solo il nome effettuo una ricerca tramite nome
       if (nomeLido != null) {
-        if(!nomeLido.equals("")) {
+        if(!nomeLido.isEmpty()) {
           List<Lido> lido = manager.retriveByName(nomeLido);
           nomeLido = null;
           if (lido != null) {

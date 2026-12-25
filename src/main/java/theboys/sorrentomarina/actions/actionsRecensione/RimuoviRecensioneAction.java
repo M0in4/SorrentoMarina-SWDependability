@@ -20,12 +20,12 @@ public class RimuoviRecensioneAction implements Action {
    */
   @Override
   public String execute(HttpServletRequest request, HttpServletResponse response) {
-    int idRecensione = Integer.parseInt(request.getParameter("id"));
     RecensioneManager rm = new TableRecensioneManager(this.getSource(request));
     try {
+      int idRecensione = Integer.parseInt(request.getParameter("id"));
       rm.delete(idRecensione);
       return redirect("/SorrentoMarina/dashboard");
-    } catch (SQLException throwables) {
+    } catch (SQLException | NumberFormatException throwables) {
       throwables.printStackTrace();
       return view("500");
     }

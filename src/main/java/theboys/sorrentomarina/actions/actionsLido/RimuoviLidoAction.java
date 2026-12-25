@@ -33,7 +33,7 @@ public class RimuoviLidoAction implements Action {
       lidoManager.delete(idLido);
       return redirect("/SorrentoMarina/dashboardEnte");
 
-    } catch (SQLException e) {
+    } catch (SQLException | NumberFormatException e) {
       e.printStackTrace();
       return view("500");
     }

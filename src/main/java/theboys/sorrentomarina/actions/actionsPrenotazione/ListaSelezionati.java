@@ -14,16 +14,23 @@ public class ListaSelezionati implements Action {
    *
    * @param request the request
    * @param response the response
-   * @return
+   * @return "ajax"; lo stato della risposta è 400 se i parametri non sono validi
    */
   @Override
   public String execute(HttpServletRequest request, HttpServletResponse response) {
 
     String lista = request.getParameter("lista");
-    String [] selezionati = lista.split(",");
-    int giorni = Integer.parseInt(request.getParameter("giorni"));
-    request.getSession().setAttribute("postiSelezionati", selezionati);
-    request.getSession().setAttribute("giorni", giorni);
+    if (lista == null) {
+      response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+      return "ajax";
+    }
+    try {
+      int giorni = Integer.parseInt(request.getParameter("giorni"));
+      request.getSession().setAttribute("postiSelezionati", lista.split(","));
+      request.getSession().setAttribute("giorni", giorni);
+    } catch (NumberFormatException e) {
+      response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+    }
     return "ajax";
   }
 }

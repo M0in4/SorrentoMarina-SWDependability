@@ -26,7 +26,6 @@ public class MostraPrenotazioniRespEnte implements Action {
    * @param request  - HttpServletRequest
    * @param response - HttpServletResponse
    * @return String - path della prossmia pagina
-   * @throws SQLException - eccezione lanciata a causa di problemi con la query
    */
   @Override
   public String execute(HttpServletRequest request, HttpServletResponse response) {

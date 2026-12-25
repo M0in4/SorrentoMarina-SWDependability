@@ -41,15 +41,15 @@ public class ModificaAnnuncioRespLidoAction implements Action {
       return view("respLidoAnnunci");
     }
 
-    int idAnnuncio = Integer.parseInt(request.getParameter("id"));
     ResponsabileLido rl = (ResponsabileLido) request.getSession().getAttribute("adminLido");
 
     AnnuncioManager am = new TableAnnuncioManager(this.getSource(request));
     try {
+      int idAnnuncio = Integer.parseInt(request.getParameter("id"));
       Annuncio newAnnuncio = new Annuncio(idAnnuncio, titolo, contenuto, foto, rl.getId_lido());
       am.update(newAnnuncio);
       return redirect("/SorrentoMarina/dashboard");
-    } catch (SQLException e) {
+    } catch (SQLException | NumberFormatException e) {
       return view("500");
     }
   }

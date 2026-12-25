@@ -25,7 +25,7 @@ public class EliminaAnnuncioRespLido implements Action {
       AnnuncioManager am = new TableAnnuncioManager(this.getSource(request));
       am.delete(idAnnuncio);
       return redirect("/SorrentoMarina/dashboard");
-    } catch (SQLException throwables) {
+    } catch (SQLException | NumberFormatException throwables) {
       throwables.printStackTrace();
       return view("500");
     }
