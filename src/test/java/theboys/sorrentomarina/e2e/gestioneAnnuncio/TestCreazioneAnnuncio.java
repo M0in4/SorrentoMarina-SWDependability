@@ -1,45 +1,26 @@
 package theboys.sorrentomarina.e2e.gestioneAnnuncio;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.junit.jupiter.api.Test;
 import theboys.sorrentomarina.e2e.SystemTestCase;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** Creazione di un annuncio. */
 public class TestCreazioneAnnuncio extends SystemTestCase {
 
-  private static WebDriver driver;
-
-  @Before
-  public void setup(){
-    driver = SystemTestCase.driver;
-  }
-
+  /** Il nuovo annuncio compare tra quelli del lido. */
   @Test
-  public void testCreazioneAnnuncio(){
+  public void testCreazioneAnnuncio() {
+    login("rootLido", "Password3");
+    open("/dashboard");
+    String titolo = "Apertura " + System.currentTimeMillis();
+    fill("titolo", titolo);
+    fill("contenuto", "Sta per aprire la nuova stagione estiva!");
+    fill("foto", "/images/logoLido1.jpg");
+    submit("CreazioneAnnuncioForm");
+    assertTrue(pageContains("Dashboard Responsabile Lido"));
 
-    driver.get("http://localhost:8080/SorrentoMarina/login");
-    WebElement userField = driver.findElement(By.name("username"));
-    userField.sendKeys("rootLido");
-    WebElement passwordField = driver.findElement(By.name("password"));
-    passwordField.sendKeys("Password3");
-    WebElement form = driver.findElement(By.name("LoginForm"));
-    form.submit();
-
-    driver.get("http://localhost:8080/SorrentoMarina/dashboard");
-    WebElement titolo = driver.findElement(By.name("titolo"));
-    titolo.sendKeys("Apertura 2021");
-    WebElement contenuto = driver.findElement(By.name("contenuto"));
-    contenuto.sendKeys("Sta per aprire la nuova stagione estiva per l'anno 2021!");
-    WebElement foto = driver.findElement(By.name("foto"));
-    foto.sendKeys("/images/logoLido1.jpg");
-
-    WebElement formCreazione = driver.findElement(By.name("CreazioneAnnuncioForm"));
-    formCreazione.submit();
-
-    boolean Ok = driver.getPageSource().contains("Dashboard Responsabile Lido");
-    Assert.assertTrue(Ok);
+    open("/annunciRespLido");
+    assertTrue(pageContains(titolo));
   }
 }

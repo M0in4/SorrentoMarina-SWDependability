@@ -1,31 +1,20 @@
 package theboys.sorrentomarina.e2e.gestioneLido;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.junit.jupiter.api.Test;
 import theboys.sorrentomarina.e2e.SystemTestCase;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** Ricerca di un lido. */
 public class TestRicerca extends SystemTestCase {
 
-  private static WebDriver driver;
-
-  @Before
-  public void setup(){
-    driver = SystemTestCase.driver;
-  }
-
+  /** La ricerca per nome non distingue maiuscole e minuscole. */
   @Test
-  public void testRicercaSoloNome(){
-    driver.get("http://localhost:8080/SorrentoMarina/");
-    WebElement userField = driver.findElement(By.name("nomeRicerca"));
-    userField.sendKeys("Al chicco d'oro");
+  public void testRicercaSoloNome() {
+    open("/");
+    fill("nomeRicerca", "Al chicco d'oro");
+    submit("RicercaForm");
 
-    WebElement form = driver.findElement(By.name("RicercaForm"));
-    form.submit();
-    boolean Ok = driver.getPageSource().contains("Al Chicco d'Oro");
-    Assert.assertTrue(Ok);
+    assertTrue(pageContains("Al Chicco d'Oro"));
   }
 }

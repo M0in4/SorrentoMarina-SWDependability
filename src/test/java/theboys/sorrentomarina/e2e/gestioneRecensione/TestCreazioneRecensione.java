@@ -1,47 +1,29 @@
 package theboys.sorrentomarina.e2e.gestioneRecensione;
 
-
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.WebDriver;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import theboys.sorrentomarina.e2e.SystemTestCase;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.openqa.selenium.support.ui.ExpectedConditions.urlContains;
+
+/** Creazione di una recensione. */
 public class TestCreazioneRecensione extends SystemTestCase {
-  private static WebDriver driver;
 
-  @Before
-  public void setup(){
-    driver = SystemTestCase.driver;
-  }
-
+  /** La nuova recensione compare tra quelle del lido. */
   @Test
-  public void testCreazioneAnnuncio(){
-/**
-    driver.get("http://localhost:8080/SorrentoMarina/login");
-    WebElement userField = driver.findElement(By.name("username"));
-    userField.sendKeys("turista");
-    WebElement passwordField = driver.findElement(By.name("password"));
-    passwordField.sendKeys("Password1");
-    WebElement form = driver.findElement(By.name("LoginForm"));
-    form.submit();
+  public void testCreazioneRecensione() {
+    String contenuto = "Ottima esperienza " + System.currentTimeMillis();
+    login("turista", "Password2");
+    open("/lido?id=8");
+    open("/recensioniLido");
+    driver.findElement(By.name("AggiungiRecensione")).click();
+    waiting().until(urlContains("/formRecensione"));
 
-    driver.get("http://localhost:8080/SorrentoMarina/lido?id=8");
-    WebElement buttonRecensioni = driver.findElement(By.name("recensioniLido"));
-    buttonRecensioni.click();
-    WebElement buttonAggiunta = driver.findElement(By.name("AggiungiRecensione"));
-    buttonAggiunta.click();
+    fill("contenutoRecensione", contenuto);
+    submit(driver.findElement(By.id("addRecensione")));
 
-    driver.get("http://localhost:8080/SorrentoMarina/formRecensione");
-    WebElement contenuto = driver.findElement(By.name("contenutoRecensione"));
-    contenuto.sendKeys("Ottima esperienza, condita da salsa tonnata.");
-    WebElement giudizio = driver.findElement(By.name("giudizioRecensione"));
-    giudizio.sendKeys("4");
-
-    WebElement formAggiunta = driver.findElement(By.name("addRecensione"));
-    formAggiunta.submit();
-
-    boolean Ok = driver.getPageSource().contains("RECENSIONI");
-    Assert.assertTrue(Ok);
- */
+    assertTrue(pageContains("RECENSIONI"));
+    assertTrue(pageContains(contenuto));
   }
 }

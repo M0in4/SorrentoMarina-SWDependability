@@ -1,0 +1,15 @@
+# Isolated stack for the end-to-end tests, with its own data and no named volume:
+#   docker compose -p sorrento-e2e -f docker-compose.yml -f docker-compose.e2e.yml up -d --build --wait
+#   mvn test -Pe2e
+#   docker compose -p sorrento-e2e -f docker-compose.yml -f docker-compose.e2e.yml down -v
+
+services:
+  web:
+    image: sorrentomarina:e2e
+    ports: !override
+      - "${E2E_PORT:-8080}:8080"
+
+  db:
+    volumes: !override
+      - ./mysql-init/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/test/resources/e2e/02-e2e-data.sql:/docker-entrypoint-initdb.d/02-e2e-data.sql:ro

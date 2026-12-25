@@ -65,12 +65,12 @@
         <!-- Jquery Plugins, main Jquery -->
         <script src="<c:url value="/assets/js/plugins.js"/>"></script>
         <script src="<c:url value="/assets/js/main.js"/>"></script>
-                <link rel="stylesheet" href="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/css/sb-admin-2.min.css"/>">
-                <link rel="stylesheet" href="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/vendor/fontawesome-free/css/all.min.css"/>">
-                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/vendor/jquery/jquery.min.js"/>" defer="true"></script>
-                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/vendor/bootstrap/js/bootstrap.bundle.min.js"/>" defer="true"></script>
-                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/vendor/jquery-easing/jquery.easing.min.js"/>" defer="true"></script>
-                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.0.6/js/sb-admin-2.min.js"/>" defer="true"></script>
+                <link rel="stylesheet" href="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/css/sb-admin-2.min.css"/>">
+                <link rel="stylesheet" href="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/vendor/fontawesome-free/css/all.min.css"/>">
+                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/vendor/jquery/jquery.min.js"/>" defer="true"></script>
+                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/vendor/bootstrap/js/bootstrap.bundle.min.js"/>" defer="true"></script>
+                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/vendor/jquery-easing/jquery.easing.min.js"/>" defer="true"></script>
+                <script type="text/javascript" src="<c:url value="/webjars/startbootstrap-sb-admin-2/4.1.3/js/sb-admin-2.min.js"/>" defer="true"></script>
         <c:if test="${not empty style}">
             <link rel="stylesheet" href="${style}">
         </c:if>
