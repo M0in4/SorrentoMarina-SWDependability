@@ -32,7 +32,10 @@ public class MockConnection extends BasicDataSource {
     if(mockConnection == null){
       mockConnection = new MockConnection();
       mockConnection.setDriverClassName("org.h2.Driver");
-      mockConnection.setUrl("jdbc:h2:./sorrentoTest;MODE=MYSQL;DATABASE_TO_UPPER=false;");
+      // In memory: PIT stops its processes at any moment, and a file left half written
+      // makes every following test fail
+      mockConnection.setUrl(
+          "jdbc:h2:mem:sorrentoTest;MODE=MYSQL;DATABASE_TO_UPPER=false;DB_CLOSE_DELAY=-1");
       mockConnection.setUsername("root");
       mockConnection.setPassword("root");
       mockConnection.setMaxTotal(512);
@@ -70,7 +73,7 @@ public class MockConnection extends BasicDataSource {
   public void clearDb() throws SQLException {
     try (Connection connection = mockConnection.getConnection();
          Statement statement = connection.createStatement()) {
-      statement.execute("drop all objects delete files");
+      statement.execute("drop all objects");
     }
   }
 

@@ -38,6 +38,13 @@ jobs:
         # The build fails if the mutation score is below the threshold in pom.xml.
         run: mvn test-compile org.pitest:pitest-maven:mutationCoverage
 
+      - name: Reject runs with crashed tests
+        # PIT counts a mutant as killed when its process crashes (RUN_ERROR): the score would be false
+        run: |
+          errors=$(grep -c "status='RUN_ERROR'" target/pit-reports/mutations.xml || true)
+          echo "Mutants with RUN_ERROR: $errors"
+          test "$errors" -eq 0
+
       - name: Upload PIT report
         if: always()
         uses: actions/upload-artifact@v7
