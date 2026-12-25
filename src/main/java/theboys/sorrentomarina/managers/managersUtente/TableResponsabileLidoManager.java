@@ -3,6 +3,7 @@ package theboys.sorrentomarina.managers.managersUtente;
 import org.apache.commons.dbutils.ResultSetHandler;
 import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.managers.managersUtils.TableManager;
 import theboys.sorrentomarina.models.modelsUtente.ResponsabileLido;
 
@@ -92,13 +93,15 @@ public class TableResponsabileLidoManager extends TableManager implements Respon
    * Ricerca di un responsabile tramite credenziali
    *
    * @param username
-   * @param password
+   * @param password la password in chiaro
    * @return Optional<ResponsabileLido>
    * @throws SQLException
    */
   @Override
   public Optional<ResponsabileLido> findResponsabileLido(String username, String password) throws SQLException {
-    ResponsabileLido responsabileLido = runner.query("SELECT * FROM RESPONSABILE_LIDO WHERE username= ? AND password_responsabile_lido= ?", RES_LIDO_MAPPER, username, password);
-    return Optional.ofNullable(responsabileLido);
+    List<ResponsabileLido> candidati = runner.query("SELECT * FROM RESPONSABILE_LIDO WHERE username= ?", RES_LIDO_MAPPER_LIST, username);
+    return candidati.stream()
+        .filter(candidato -> PasswordHasher.matches(password, candidato.getPassword_responsabile_lido()))
+        .findFirst();
   }
 }

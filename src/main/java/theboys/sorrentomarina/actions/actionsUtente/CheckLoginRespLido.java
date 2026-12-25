@@ -1,6 +1,5 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersUtente.ResponsabileLidoManager;
 import theboys.sorrentomarina.managers.managersUtente.TableResponsabileLidoManager;
@@ -27,7 +26,7 @@ public class CheckLoginRespLido extends ChainableAction {
   public String execute(HttpServletRequest request, HttpServletResponse response) {
     try {
       String username = request.getParameter("username");
-      String password = DigestUtils.sha1Hex(request.getParameter("password"));
+      String password = request.getParameter("password");
       ResponsabileLidoManager lm = new TableResponsabileLidoManager(this.getSource(request));
       Optional<ResponsabileLido> opt = lm.findResponsabileLido(username, password);
       if (opt.isPresent()) {

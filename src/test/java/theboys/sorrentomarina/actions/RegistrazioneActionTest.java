@@ -23,6 +23,8 @@ import java.sql.SQLException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -158,6 +160,9 @@ public class RegistrazioneActionTest extends ActionSetupDB {
 
     assertNotNull(t);
     assertEquals("redirect:/SorrentoMarina/", page);
+    // The session holds the stored user: with its id and without the clear-text password
+    verify(mockSession).setAttribute(eq("utente"), argThat(user -> user instanceof Turista saved
+        && saved.getId() == 5 && !"Marioooo1".equals(saved.getPassword_turista())));
   }
 
   /**

@@ -78,8 +78,8 @@ insert into SERVIZI(bar, ristorante, animazione, wifi, cabina, beach_volley, can
 insert into SERVIZI(bar, ristorante, animazione, wifi, cabina, beach_volley, canoa) values (0, 1, 0, 1, 1, 1, 0);
 insert into SERVIZI(bar, ristorante, animazione, wifi, cabina, beach_volley, canoa) values (1, 1, 1, 1, 0, 1, 1);
 
-insert into RESPONSABILE_ENTE(nome, cognome, email, username, password_ente) values ('Antonio', 'Verdi', 'antonio.verdi@sorrentomarina.it', 'antonio', '77de68daecd823babbb58edb1c8e14d7106e83bb');
-insert into RESPONSABILE_ENTE(nome, cognome, email, username, password_ente) values ('Maria', 'Neri', 'maria.neri@sorrentomarina.it', 'maria', '1b6453892473a467d07372d45eb05abc2031647a');
+insert into RESPONSABILE_ENTE(nome, cognome, email, username, password_ente) values ('Antonio', 'Verdi', 'antonio.verdi@sorrentomarina.it', 'antonio', '$2a$10$kYgSkEljwZSiWBXLCWxKdurYP9pZvoxGF0Q.O0.U8uiSVhU.MbhOy');
+insert into RESPONSABILE_ENTE(nome, cognome, email, username, password_ente) values ('Maria', 'Neri', 'maria.neri@sorrentomarina.it', 'maria', '$2a$10$O/JnaSNB7u9jetBVTYnoAuF17OcrxKjo9zQsTmjsCbbN1fy/8fU9W');
 
 INSERT into LIDO (nome, indirizzo, telefono, email, logo, prezzo_singolo, num_righe, num_colonne, id_servizi, id_resp_ente) 
 values('Lido Chicco d''Oro','Via Marina Grande 1, Sorrento','081-123456','info@chiccodoro.it','logo1.jpg',15.0,4,5,1,1);
@@ -94,28 +94,28 @@ INSERT into LIDO (nome, indirizzo, telefono, email, logo, prezzo_singolo, num_ri
 values('Lido Solara','Via del Mare 50, Sorrento','081-456789','info@solara.it','logo4.jpg',20.0,6,5,4,1);
 
 insert into RESPONSABILE_LIDO(nome, cognome, email, username, password_responsabile_lido, id_lido, id_resp_ente) 
-values ('Carla', 'Romano', 'carla.romano@chiccodoro.it', 'carla', '356a192b7913b04c54574d18c28d46e6395428ab',1,1);
+values ('Carla', 'Romano', 'carla.romano@chiccodoro.it', 'carla', '$2a$10$9wQM9XpMAvwZIGr0T0rXP.L9bTAWAjC6WIPgBD9VqoOon9.52Xe8W',1,1);
 
 insert into RESPONSABILE_LIDO(nome, cognome, email, username, password_responsabile_lido, id_lido, id_resp_ente) 
-values ('Francesco', 'Marino', 'francesco.marino@margherita.it', 'francesco', 'da4b9237bacccdf19c0760cab7aec4a8359010b0',2,1);
+values ('Francesco', 'Marino', 'francesco.marino@margherita.it', 'francesco', '$2a$10$TuICI4RZG.93HyxQOB4UQODNOUEkiOhhOZIosHZwl/Z85cPeUzO76',2,1);
 
 insert into RESPONSABILE_LIDO(nome, cognome, email, username, password_responsabile_lido, id_lido, id_resp_ente) 
-values ('Sofia', 'Costa', 'sofia.costa@nettuno.it', 'sofia', '77de68daecd823babbb58edb1c8e14d7106e83bb',3,1);
+values ('Sofia', 'Costa', 'sofia.costa@nettuno.it', 'sofia', '$2a$10$Rjtn7aTV7UGm.wFNU/my1ufOrzYT9aTsPhc.Z4ePUkT69bTMAffQe',3,1);
 
 insert into RESPONSABILE_LIDO(nome, cognome, email, username, password_responsabile_lido, id_lido, id_resp_ente) 
-values ('Andrea', 'Sole', 'andrea.sole@solara.it', 'andrea', '1b6453892473a467d07372d45eb05abc2031647a',4,1);
+values ('Andrea', 'Sole', 'andrea.sole@solara.it', 'andrea', '$2a$10$0WsqHZTSyVsEWooZxa8DLumPegtTlwfamTXCBioUbbGtKrcG8ZhJW',4,1);
 
 INSERT into TURISTA(nome, cognome, email, username, password_turista) 
-values ('Luca', 'Ferrari', 'luca.ferrari@email.it', 'luca', '356a192b7913b04c54574d18c28d46e6395428ab');
+values ('Luca', 'Ferrari', 'luca.ferrari@email.it', 'luca', '$2a$10$W9QelxJSaLfzJESgfROJUeDltOJgtn/BhAlfEog4wO/JxL5DV1Ah.');
 
 INSERT into TURISTA(nome, cognome, email, username, password_turista) 
-values ('Emma', 'Conti', 'emma.conti@email.it', 'emma', 'da4b9237bacccdf19c0760cab7aec4a8359010b0');
+values ('Emma', 'Conti', 'emma.conti@email.it', 'emma', '$2a$10$RYhBaaxBv4l.Q5t.UdixnuGODVbmGGPXZzXlfZBAqi4Ue2kff5uj6');
 
 INSERT into TURISTA(nome, cognome, email, username, password_turista) 
-values ('Matteo', 'Ricci', 'matteo.ricci@email.it', 'matteo', '77de68daecd823babbb58edb1c8e14d7106e83bb');
+values ('Matteo', 'Ricci', 'matteo.ricci@email.it', 'matteo', '$2a$10$RUTTaIX.sDJ/0QOORNZ06.OcRqlGak3ZZ1lyEPYUDHtJjy5X0RboK');
 
 INSERT into TURISTA(nome, cognome, email, username, password_turista) 
-values ('Sara', 'Gallo', 'sara.gallo@email.it', 'sara', '1b6453892473a467d07372d45eb05abc2031647a');
+values ('Sara', 'Gallo', 'sara.gallo@email.it', 'sara', '$2a$10$PyIcTYnSabLHjLSPiqSixeEKLDgpF5X4Ohiw9i86on5EQCyGdgI5G');
 
 INSERT into PRENOTAZIONE(data_inizio, data_fine, num_posti, costo, codice, id_lido, id_turista) 
 values('2024-06-15','2024-06-15',2,30.0,'AA1234',1,1);

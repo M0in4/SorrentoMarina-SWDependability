@@ -1,6 +1,5 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersUtente.ResponsabileEnteManager;
 import theboys.sorrentomarina.managers.managersUtente.TableResponsabileEnteManager;
@@ -28,7 +27,7 @@ public class CheckLoginRespEnte extends ChainableAction {
   public String execute(HttpServletRequest request, HttpServletResponse response) {
     try {
       String username = request.getParameter("username");
-      String password = DigestUtils.sha1Hex(request.getParameter("password"));
+      String password = request.getParameter("password");
       ResponsabileEnteManager em = new TableResponsabileEnteManager(this.getSource(request));
       Optional<ResponsabileEnte> opt = em.findResponsabileEnte(username, password);
       if (opt.isPresent()) {

@@ -13,10 +13,11 @@ import org.openjdk.jmh.annotations.Param;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 
 /**
  * Password hashing done at every login, registration and credential change.
- * SHA-1 is what the application uses today; SHA-256 is the comparison.
+ * The application used SHA-1 and now uses bcrypt; SHA-256 is another fast hash for comparison.
  */
 @Warmup(iterations = 3, time = 1, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
@@ -37,5 +38,10 @@ public class PasswordHashBenchmark {
   @Benchmark
   public String sha256() {
     return DigestUtils.sha256Hex(password);
+  }
+
+  @Benchmark
+  public String bcrypt() {
+    return PasswordHasher.hash(password);
   }
 }

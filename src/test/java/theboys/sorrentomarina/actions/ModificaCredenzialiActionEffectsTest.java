@@ -4,7 +4,6 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.apache.commons.codec.digest.DigestUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -101,7 +100,7 @@ public class ModificaCredenzialiActionEffectsTest extends ActionSetupDB {
     verify(session).removeAttribute("utente");
     verify(request).setAttribute("messaggio", NEW_LOGIN);
     assertTrue(new TableTuristaManager(mockConnection)
-        .findTurista("Username2", DigestUtils.sha1Hex(NEW_PASSWORD)).isPresent());
+        .findTurista("Username2", NEW_PASSWORD).isPresent());
   }
 
   @Test
@@ -126,7 +125,7 @@ public class ModificaCredenzialiActionEffectsTest extends ActionSetupDB {
     verify(session).removeAttribute("adminLido");
     verify(request).setAttribute("messaggio", NEW_LOGIN);
     assertTrue(new TableResponsabileLidoManager(mockConnection)
-        .findResponsabileLido("Username2", DigestUtils.sha1Hex(NEW_PASSWORD)).isPresent());
+        .findResponsabileLido("Username2", NEW_PASSWORD).isPresent());
   }
 
   @Test
@@ -140,7 +139,7 @@ public class ModificaCredenzialiActionEffectsTest extends ActionSetupDB {
     verify(session).removeAttribute("adminEnte");
     verify(request).setAttribute("messaggio", NEW_LOGIN);
     assertTrue(new TableResponsabileEnteManager(mockConnection)
-        .findResponsabileEnte("Username2", DigestUtils.sha1Hex(NEW_PASSWORD)).isPresent());
+        .findResponsabileEnte("Username2", NEW_PASSWORD).isPresent());
   }
 
   @Test

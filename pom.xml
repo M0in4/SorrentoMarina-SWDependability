@@ -38,6 +38,13 @@
       <groupId>com.googlecode.json-simple</groupId>
       <artifactId>json-simple</artifactId>
       <version>1.1.1</version>
+      <exclusions>
+        <!-- json-simple declares JUnit 4.10 as a compile dependency -->
+        <exclusion>
+          <groupId>junit</groupId>
+          <artifactId>junit</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <!-- Servlet API fornite da Tomcat-->
     <dependency>
@@ -73,9 +80,9 @@
     </dependency>
     <!-- Per hashing password -->
     <dependency>
-      <groupId>commons-codec</groupId>
-      <artifactId>commons-codec</artifactId>
-      <version>1.23.0</version>
+      <groupId>at.favre.lib</groupId>
+      <artifactId>bcrypt</artifactId>
+      <version>0.10.2</version>
     </dependency>
     <!-- il driver per connettersi a MYSQL (mysql:mysql-connector-java was renamed com.mysql:mysql-connector-j) -->
     <dependency>
@@ -94,12 +101,6 @@
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <version>6.1.3</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
     <!-- https://mvnrepository.com/artifact/org.webjars/startbootstrap-sb-admin-2 -->
@@ -129,10 +130,11 @@
       <version>4.55.0</version>
       <scope>test</scope>
     </dependency>
+    <!-- WebDriverWait, used by the end-to-end tests -->
     <dependency>
-      <groupId>io.github.bonigarcia</groupId>
-      <artifactId>webdrivermanager</artifactId>
-      <version>6.4.1</version>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-support</artifactId>
+      <version>4.55.0</version>
       <scope>test</scope>
     </dependency>
     <!-- Simulare pool di connessioni al database -->
@@ -199,7 +201,7 @@
         <configuration>
           <!-- Load Mockito as a Java agent instead of self-attaching at runtime (JDK 21+); -Xshare:off avoids the CDS warning the agent causes -->
           <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off -Dfile.encoding=${project.build.sourceEncoding}</argLine>
-          <!-- Selenium end-to-end tests need the application running on localhost:8080 -->
+          <!-- Selenium end-to-end tests need the running application: see the e2e profile -->
           <excludes>
             <exclude>**/e2e/**</exclude>
           </excludes>
@@ -324,5 +326,26 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Selenium end-to-end tests: mvn test -Pe2e, with the stack of docker-compose.e2e.yml running -->
+    <profile>
+      <id>e2e</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <includes>
+                <include>**/e2e/**/Test*.java</include>
+              </includes>
+              <excludes combine.self="override"/>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
 </project>

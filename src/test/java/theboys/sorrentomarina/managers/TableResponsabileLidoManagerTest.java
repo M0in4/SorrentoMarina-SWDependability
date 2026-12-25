@@ -83,8 +83,10 @@ public class TableResponsabileLidoManagerTest extends IntegrationTestCase{
   @Test
   public void findResponsabileLidoTest() throws SQLException {
     manager = new TableResponsabileLidoManager(mockDb);
-    Optional<ResponsabileLido> responsabileLido= manager.findResponsabileLido("Username1", "password1");
-    assertNotNull(responsabileLido, "Deve tornare un responsabile lido");
+    Optional<ResponsabileLido> responsabileLido= manager.findResponsabileLido("Username2", "password2");
+    assertTrue(responsabileLido.isPresent(), "Deve tornare un responsabile lido");
+    assertFalse(manager.findResponsabileLido("Username2", "password9").isPresent(),
+        "Non deve tornare un responsabile lido con la password sbagliata");
   }
 
 }

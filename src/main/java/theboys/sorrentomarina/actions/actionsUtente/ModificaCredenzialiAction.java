@@ -1,9 +1,9 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
 import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.Action;
 import theboys.sorrentomarina.managers.managersUtente.*;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.models.modelsUtente.ResponsabileEnte;
 import theboys.sorrentomarina.models.modelsUtente.ResponsabileLido;
 import theboys.sorrentomarina.models.modelsUtente.Turista;
@@ -27,19 +27,17 @@ public class ModificaCredenzialiAction implements Action {
   @Override
   public String execute(HttpServletRequest request, HttpServletResponse response) {
     //prendo le due password
-    String noOldPassword = request.getParameter("oldPassword");
-    if (!(noOldPassword != null && noOldPassword.length() >= 8 && InputValidator.containsDigit(noOldPassword))) {
+    String oldPassword = request.getParameter("oldPassword");
+    if (!(oldPassword != null && oldPassword.length() >= 8 && InputValidator.containsDigit(oldPassword))) {
       request.setAttribute("messaggio", "Password Attuale non valida");
       return view("profilo");
     }
-    String oldPassword = DigestUtils.sha1Hex(noOldPassword);
 
-    String noNewPassword = request.getParameter("newPassword");
-    if (!(noNewPassword != null && noNewPassword.length() >= 8 && InputValidator.containsDigit(noNewPassword))) {
+    String newPassword = request.getParameter("newPassword");
+    if (!(newPassword != null && newPassword.length() >= 8 && InputValidator.containsDigit(newPassword))) {
       request.setAttribute("messaggio", "Nuova password non valida");
       return view("profilo");
     }
-    String newPassword = DigestUtils.sha1Hex(noNewPassword);
 
     //prendo i 3 possibili utenti dalla sessione
     Turista turista = (Turista) request.getSession().getAttribute("utente");
@@ -54,13 +52,11 @@ public class ModificaCredenzialiAction implements Action {
         Optional<Turista> t2 = tm.findTurista(turista.getUsername(), oldPassword);
         if (t2.isPresent()) {
           turista = t2.get();
-          if (oldPassword.equals(turista.getPassword_turista())) {
-            turista.setPassword_turista(newPassword);
-            tm.update(turista);
-            request.getSession().removeAttribute("utente");
-            request.setAttribute("messaggio", "Accedi con le nuove credenziali");
-            return redirect("/SorrentoMarina/login");
-          }
+          turista.setPassword_turista(PasswordHasher.hash(newPassword));
+          tm.update(turista);
+          request.getSession().removeAttribute("utente");
+          request.setAttribute("messaggio", "Accedi con le nuove credenziali");
+          return redirect("/SorrentoMarina/login");
         }
         request.setAttribute("messaggio", "La password attuale non coincide, ricontrolla");
         return redirect("/SorrentoMarina/profilo");
@@ -77,13 +73,11 @@ public class ModificaCredenzialiAction implements Action {
             lm.findResponsabileLido(respLido.getUsername(), oldPassword);
         if (r2.isPresent()) {
           respLido = r2.get();
-          if (oldPassword.equals(respLido.getPassword_responsabile_lido())) {
-            respLido.setPassword_responsabile_lido(newPassword);
-            lm.update(respLido);
-            request.getSession().removeAttribute("adminLido");
-            request.setAttribute("messaggio", "Accedi con le nuove credenziali");
-            return redirect("/SorrentoMarina/login");
-          }
+          respLido.setPassword_responsabile_lido(PasswordHasher.hash(newPassword));
+          lm.update(respLido);
+          request.getSession().removeAttribute("adminLido");
+          request.setAttribute("messaggio", "Accedi con le nuove credenziali");
+          return redirect("/SorrentoMarina/login");
         }
         request.setAttribute("messaggio", "La password attuale non coincide, ricontrolla");
         return redirect("/SorrentoMarina/profilo");
@@ -101,13 +95,11 @@ public class ModificaCredenzialiAction implements Action {
             em.findResponsabileEnte(respEnte.getUsername(), oldPassword);
         if (e2.isPresent()) {
           respEnte = e2.get();
-          if (oldPassword.equals(respEnte.getPassword_ente())) {
-            respEnte.setPassword_ente(newPassword);
-            em.update(respEnte);
-            request.getSession().removeAttribute("adminEnte");
-            request.setAttribute("messaggio", "Accedi con le nuove credenziali");
-            return redirect("/SorrentoMarina/login");
-          }
+          respEnte.setPassword_ente(PasswordHasher.hash(newPassword));
+          em.update(respEnte);
+          request.getSession().removeAttribute("adminEnte");
+          request.setAttribute("messaggio", "Accedi con le nuove credenziali");
+          return redirect("/SorrentoMarina/login");
         }
         request.setAttribute("messaggio", "La password attuale non coincide, ricontrolla");
         return redirect("/SorrentoMarina/profilo");

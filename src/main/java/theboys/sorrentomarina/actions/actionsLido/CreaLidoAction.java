@@ -1,7 +1,6 @@
 package theboys.sorrentomarina.actions.actionsLido;
 
 import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersLido.LidoManager;
 import theboys.sorrentomarina.managers.managersLido.ServizioManager;
@@ -9,6 +8,7 @@ import theboys.sorrentomarina.managers.managersLido.TableLidoManager;
 import theboys.sorrentomarina.managers.managersLido.TableServizioManager;
 import theboys.sorrentomarina.managers.managersUtente.ResponsabileLidoManager;
 import theboys.sorrentomarina.managers.managersUtente.TableResponsabileLidoManager;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.models.modelsLido.Lido;
 import theboys.sorrentomarina.models.modelsLido.Servizio;
 
@@ -147,7 +147,7 @@ public class CreaLidoAction extends ChainableAction {
       Lido lidoDappoggio = lidoManager.retriveByName(nomeLido).get(0);
       //lo uso per creare il responsabile lido
       responsabileLidoManager.create(nomeResp, cognomeResp, emailResp, usernameResp,
-          DigestUtils.sha1Hex(passwordResp), lidoDappoggio.getId(), 2);
+          PasswordHasher.hash(passwordResp), lidoDappoggio.getId(), 2);
       //e per creare il servizio
       servizioManager.create1(servizio.isBar(), servizio.isRistorante(), servizio.isAnimazione(),
           servizio.isWifi(), servizio.isCabina(), servizio.isBeach_volley(), servizio.isCanoa());

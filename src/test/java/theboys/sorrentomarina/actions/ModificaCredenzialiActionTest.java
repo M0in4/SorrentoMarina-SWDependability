@@ -2,7 +2,7 @@ package theboys.sorrentomarina.actions;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.apache.commons.codec.digest.DigestUtils;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.actions.actionsUtente.ModificaCredenzialiAction;
 import theboys.sorrentomarina.managers.managersUtente.TableTuristaManager;
 import theboys.sorrentomarina.models.modelsUtente.ResponsabileEnte;
@@ -414,7 +414,7 @@ public class ModificaCredenzialiActionTest extends ActionSetupDB {
     // Arrange: fix the stored password, so the test does not depend on the
     // order in which the other tests of this class change it
     new TableTuristaManager(mockConnection).update(new Turista(1, "Nome1", "Cognome1",
-        "Email1", "Username1", DigestUtils.sha1Hex("password1")));
+        "Email1", "Username1", PasswordHasher.hash("password1")));
     HttpSession session = Mockito.mock(HttpSession.class);
     when(session.getAttribute("utente"))
         .thenReturn(new Turista(1, "Nome1", "Cognome1", "Email1", "Username1", "x"));

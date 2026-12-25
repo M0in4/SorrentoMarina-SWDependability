@@ -3,6 +3,7 @@ package theboys.sorrentomarina.managers.managersUtente;
 import org.apache.commons.dbutils.ResultSetHandler;
 import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.managers.managersUtils.TableManager;
 import theboys.sorrentomarina.models.modelsUtente.ResponsabileEnte;
 
@@ -67,13 +68,15 @@ public class TableResponsabileEnteManager extends TableManager implements Respon
    * Ricerca Responsabile Ente tramite Credenziali
    *
    * @param username
-   * @param password
+   * @param password la password in chiaro
    * @return Optional<ResponsabileEnte>
    * @throws SQLException
    */
   @Override
   public Optional<ResponsabileEnte> findResponsabileEnte(String username, String password) throws SQLException {
-    ResponsabileEnte responsabileEnte = runner.query("SELECT * FROM RESPONSABILE_ENTE WHERE username= ? AND password_ente= ?", ENTE_MAPPER, username, password);
-    return Optional.ofNullable(responsabileEnte);
+    List<ResponsabileEnte> candidati = runner.query("SELECT * FROM RESPONSABILE_ENTE WHERE username= ?", ENTE_MAPPER_LIST, username);
+    return candidati.stream()
+        .filter(candidato -> PasswordHasher.matches(password, candidato.getPassword_ente()))
+        .findFirst();
   }
 }

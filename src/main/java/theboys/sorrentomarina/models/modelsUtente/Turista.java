@@ -39,23 +39,6 @@ public class Turista {
   }
 
   /**
-   * Costruttore turista con parametri escluso id
-   *
-   * @param nome
-   * @param cognome
-   * @param email
-   * @param username
-   * @param password
-   */
-  public Turista(String nome, String cognome, String email, String username, String password) {
-    this.nome = nome;
-    this.cognome = cognome;
-    this.email = email;
-    this.username = username;
-    this.password_turista = password;
-  }
-
-  /**
    * Costruttore turista solo con alcuni parametri
    *
    * @param nome

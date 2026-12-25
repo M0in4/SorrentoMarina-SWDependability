@@ -3,7 +3,6 @@ package theboys.sorrentomarina.actions;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.apache.commons.codec.digest.DigestUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -138,7 +137,7 @@ public class CreaLidoActionEffectsTest extends ActionSetupDB {
     assertTrue(servizio.isCanoa());
 
     Optional<ResponsabileLido> manager = new TableResponsabileLidoManager(mockConnection)
-        .findResponsabileLido("effet1", DigestUtils.sha1Hex("Passwor1"));
+        .findResponsabileLido("effet1", "Passwor1");
     assertTrue(manager.isPresent(), "The manager is stored with the hashed password");
     assertEquals(lido.getId(), manager.get().getId_lido());
   }

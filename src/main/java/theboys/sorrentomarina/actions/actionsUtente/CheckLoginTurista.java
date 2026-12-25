@@ -1,6 +1,5 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersUtente.TableTuristaManager;
 import theboys.sorrentomarina.managers.managersUtente.TuristaManager;
@@ -29,7 +28,7 @@ public class CheckLoginTurista extends ChainableAction {
   public String execute(HttpServletRequest request, HttpServletResponse response) {
     try {
       String username = request.getParameter("username");
-      String password = DigestUtils.sha1Hex(request.getParameter("password"));
+      String password = request.getParameter("password");
       TuristaManager tm = new TableTuristaManager(this.getSource(request));
       Optional<Turista> optTurista = tm.findTurista(username, password);
       if (optTurista.isPresent()) {

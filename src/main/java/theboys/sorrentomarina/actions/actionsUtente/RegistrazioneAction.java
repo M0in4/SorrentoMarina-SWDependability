@@ -1,10 +1,10 @@
 package theboys.sorrentomarina.actions.actionsUtente;
 
 import theboys.sorrentomarina.actions.actionsUtils.InputValidator;
-import org.apache.commons.codec.digest.DigestUtils;
 import theboys.sorrentomarina.actions.actionsUtils.ChainableAction;
 import theboys.sorrentomarina.managers.managersUtente.TableTuristaManager;
 import theboys.sorrentomarina.managers.managersUtente.TuristaManager;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.models.modelsUtente.Turista;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -67,11 +67,12 @@ public class RegistrazioneAction extends ChainableAction {
     //dopo aver controllato i campi passiamo alla memorizzazione del turista vero
 
     try {
-      Turista t = new Turista(nome, cognome, email, username, password);
       TuristaManager tm = new TableTuristaManager(this.getSource(request));
-      String hashPassword = DigestUtils.sha1Hex(t.getPassword_turista());
-      tm.create(t.getNome(), t.getCognome(), t.getEmail(), t.getUsername(), hashPassword);
-      request.getSession().setAttribute("utente", t);
+      tm.create(nome, cognome, email, username, PasswordHasher.hash(password));
+      // Read the user back: the session needs the id, and must not hold the clear-text password
+      Turista turista = tm.findTurista(username, password)
+          .orElseThrow(() -> new SQLException("Registered user not found"));
+      request.getSession().setAttribute("utente", turista);
       return redirect("/SorrentoMarina/");
 
     } catch (SQLException e) {

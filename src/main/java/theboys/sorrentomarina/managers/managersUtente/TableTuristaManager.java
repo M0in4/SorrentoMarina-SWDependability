@@ -3,6 +3,7 @@ package theboys.sorrentomarina.managers.managersUtente;
 import org.apache.commons.dbutils.ResultSetHandler;
 import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
+import theboys.sorrentomarina.managers.managersUtils.PasswordHasher;
 import theboys.sorrentomarina.managers.managersUtils.TableManager;
 import theboys.sorrentomarina.models.modelsUtente.Turista;
 
@@ -121,14 +122,16 @@ public class TableTuristaManager extends TableManager implements TuristaManager 
    * Ricerca di un turista tramite credenziali
    *
    * @param username
-   * @param password
+   * @param password la password in chiaro
    * @return turista
    * @throws SQLException
    */
   @Override
   public Optional<Turista> findTurista(String username, String password) throws SQLException {
-    Turista turista = runner.query("SELECT * FROM TURISTA WHERE username= ? AND password_turista= ?", TUR_MAPPER, username, password);
-    return Optional.ofNullable(turista);
+    List<Turista> candidati = runner.query("SELECT * FROM TURISTA WHERE username= ?", TUR_MAPPER_LIST, username);
+    return candidati.stream()
+        .filter(candidato -> PasswordHasher.matches(password, candidato.getPassword_turista()))
+        .findFirst();
   }
 
   /**
@@ -137,6 +140,7 @@ public class TableTuristaManager extends TableManager implements TuristaManager 
    * @return l'id di un turista specifico
    * @throws SQLException
    */
+  @Override
   public int ultimateId() throws SQLException {
     Turista turista = runner.query("SELECT max(id) AS id FROM TURISTA", TUR_MAPPER);
     return turista.getId();

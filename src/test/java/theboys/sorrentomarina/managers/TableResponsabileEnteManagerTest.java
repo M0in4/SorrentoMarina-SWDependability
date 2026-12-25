@@ -61,7 +61,9 @@ public class TableResponsabileEnteManagerTest extends IntegrationTestCase {
   @Test
   public void findResponsabileEnteTest() throws SQLException {
     manager = new TableResponsabileEnteManager(mockDb);
-    Optional<ResponsabileEnte> responsabile = manager.findResponsabileEnte("Nome1", "password1");
-    assertNotNull(responsabile, "Should return true if responsabile is present");
+    Optional<ResponsabileEnte> responsabile = manager.findResponsabileEnte("Username2", "password2");
+    assertTrue(responsabile.isPresent(), "Should find the responsabile with the right password");
+    assertFalse(manager.findResponsabileEnte("Username2", "password9").isPresent(),
+        "Should not find the responsabile with a wrong password");
   }
 }

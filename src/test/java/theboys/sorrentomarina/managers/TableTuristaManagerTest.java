@@ -7,6 +7,7 @@ import theboys.sorrentomarina.models.modelsUtente.Turista;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -91,10 +92,12 @@ public class TableTuristaManagerTest extends IntegrationTestCase {
    *
    * @throws SQLException
    */
- /* @Test
+  @Test
   public void findTuristaTest() throws SQLException {
     manager = new TableTuristaManager(mockDb);
-    Optional<Turista> t = manager.findTurista("Username1", "password1");
-    assertNotNull(t, "Deve tornare un turista");
-  }*/
+    Optional<Turista> t = manager.findTurista("Username2", "password2");
+    assertTrue(t.isPresent(), "Deve tornare un turista");
+    assertFalse(manager.findTurista("Username2", "password9").isPresent(),
+        "Non deve tornare un turista con la password sbagliata");
+  }
 }
